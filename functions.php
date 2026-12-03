@@ -377,6 +377,17 @@ add_filter('render_block_data', function (array $block): array {
     return $block;
 });
 
+/*
+ * Bloc « Code court » place dans un modele (pattern) : une composition
+ * (template part) execute ses shortcodes avant de developper les blocs, ceux
+ * d'un modele restaient donc en texte brut (pied de page en base qui appelle
+ * spiphoto-fse/footer-partners). Le bloc execute lui-meme son shortcode ;
+ * ailleurs, il n'en reste plus a ce stade et rien ne change.
+ */
+add_filter('render_block_core/shortcode', function (string $html): string {
+    return do_shortcode(shortcode_unautop($html));
+});
+
 add_filter('render_block_core/post-content', function (string $html, array $block): string {
     if (!empty($block['attrs']['__spGallerySplit'])) gallery_split_depth(-1);
     return $html;
