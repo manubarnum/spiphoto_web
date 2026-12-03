@@ -2,7 +2,7 @@
 
 **Thème WordPress Full Site Editing** du club photo SPIPHOTO de Gournay-en-Bray : mode sombre par défaut, palette olive & mauve prune, mise en page magazine pensée pour la photographie.
 
-Version actuelle : **1.5.0** (voir l'en-tête de `style.css`).
+Version actuelle : **1.5.1** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -152,6 +152,9 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ---
 
 ## 📝 Changelog
+
+### 1.5.1 — partenaires du pied de page en production
+- Modèle `patterns/footer-partners.php` rétabli : en production, le pied de page enregistré en base par l'éditeur de site l'appelle encore, et la colonne « Partenaires » était vide. Il affiche désormais l'intitulé et `[planche_contact categorie="partenaire"]`, comme `parts/footer.html`
 
 ### 1.5.0 — adhérents et partenaires avec Planche Contact
 - **Nécessite l'extension Planche Contact (0.3.0 ou plus)** et SPIPHOTO Site 1.9.0 : les adhérents et les partenaires sont des membres Planche Contact au lieu de liens
