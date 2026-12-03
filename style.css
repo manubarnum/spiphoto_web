@@ -4,7 +4,7 @@ Theme URI:         https://preprod.spiphoto.fr
 Author:            SPIPHOTO
 Author URI:        https://spiphoto.fr
 Description:       Thème Full Site Editing pour le club photo SPIPHOTO de Gournay-en-Bray. Mode sombre, palette olive & mauve prune, optimisé pour la photographie.
-Version:           1.4.30
+Version:           1.5.0
 Requires at least: 6.4
 Tested up to:      7.1
 Requires PHP:      8.1
@@ -1004,17 +1004,17 @@ input::placeholder, textarea::placeholder { color: var(--sp-text-muted); }
   font-size: 0.6rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.15em;
 }
-/* Logos partenaires legerement attenues (le bloc Image ne gere pas l'opacite).
+/* Logos des partenaires (extension Planche Contact) legerement attenues.
    Pas en dessous de 0.8 : le logo Kraskowski, sombre, disparait sur fond sombre. */
-.site-footer .footer-partner-logo { opacity: 0.8; transition: opacity var(--sp-transition-fast); }
-/* Partenaire sans logo (pas d'« Adresse de l'image » dans le lien) : son nom. */
-.site-footer .footer-partner-name {
-  display: inline-block; padding: 0.5rem 0.75rem;
+.site-footer .plco-logos__item { opacity: 0.8; transition: opacity var(--sp-transition-fast); }
+.site-footer .plco-logos__item:has(a:hover),
+.site-footer .plco-logos__item:has(a:focus-visible) { opacity: 1; }
+/* Partenaire sans logo : son nom, encadre. */
+.site-footer .plco-logos__name {
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--sp-border-lt); border-radius: var(--sp-radius-sm);
-  font-size: 0.8125rem; color: var(--sp-text-sec);
+  font-size: 0.8125rem; font-weight: 400; color: var(--sp-text-sec);
 }
-.site-footer .footer-partner-logo:has(a):hover,
-.site-footer .footer-partner-logo:has(a:focus-visible) { opacity: 1; }
 /* Mention de licence : phrase complete, sur sa propre ligne sous le copyright. */
 .site-footer .footer-license { flex: 0 0 100%; line-height: 1.6; }
 /* Le bouton fixe de retour en haut (42px, a 2rem du bas et de la droite) ne
@@ -1027,10 +1027,14 @@ input::placeholder, textarea::placeholder { color: var(--sp-text-muted); }
    seules les marges basses posees dans parts/footer.html comptent. */
 .site-footer .wp-block-column > * { margin-block-start: 0; }
 /* Bloc « Partenaires » cale sur le bord droit, comme la colonne de droite
-   du corps. Sous 900px, les colonnes s'empilent : il reste a gauche. */
+   du corps. Sous 900px, les colonnes s'empilent : il reste a gauche. Le
+   theme fixe l'alignement, quel que soit le reglage « Alignement » de la
+   grille dans Planche Contact. */
+.site-footer .footer-partners .plco-logos { text-align: inherit; }
+.site-footer .footer-partners .plco-logos__list { justify-content: flex-start; margin: 0; }
 @media (min-width: 901px) {
   .site-footer .footer-partners { text-align: right; }
-  .site-footer .footer-partners .wp-block-group.is-layout-flex { justify-content: flex-end; }
+  .site-footer .footer-partners .plco-logos__list { justify-content: flex-end; }
 }
 /* Liens du pied de page de la meme couleur que le texte : souligne pour
    reperer le lien au milieu de la phrase. */
@@ -1216,17 +1220,17 @@ html[data-theme="light"] .theme-toggle .toggle-label-light { display: inline; }
 /* Bouton Jour/Nuit et loupe rapproches : 0,5rem entre eux au lieu de
    l'espacement general de la ligne du logo (2rem). Le titre reste separe des
    boutons par la marge automatique du bouton.
-   Pellicule des adherents (extension spiphoto-site 1.5.0) : sous 900px, elle
-   ne s'affiche qu'avec la classe sps-film--mobile (reglage « Sur telephone »
+   Pellicule des adherents (extension Planche Contact) : sous 900px, elle
+   ne s'affiche qu'avec la classe plco-film--mobile (reglage « Sur telephone »
    de l'extension). La ligne du logo passe alors a la ligne : titre et
    boutons en haut, le titre se resserre pour laisser les boutons a droite,
-   la pellicule dessous. --sps-film-gutter donne la marge laterale a la
+   la pellicule dessous. --plco-film-gutter donne la marge laterale a la
    bande, qui va ainsi d'un bord a l'autre de l'ecran, premiere vue alignee
    sur le titre. */
 @media (max-width: 900px) {
-  .site-header .header-brand-inner { column-gap: 0.5rem; --sps-film-gutter: var(--sp-gutter); }
-  .site-header .header-brand-inner:has(.sps-film--mobile) { flex-wrap: wrap; row-gap: 0.75rem; }
-  .site-header .header-brand-inner:has(.sps-film--mobile) .header-brand { flex: 1 1 0; min-width: 0; }
+  .site-header .header-brand-inner { column-gap: 0.5rem; --plco-film-gutter: var(--sp-gutter); }
+  .site-header .header-brand-inner:has(.plco-film--mobile) { flex-wrap: wrap; row-gap: 0.75rem; }
+  .site-header .header-brand-inner:has(.plco-film--mobile) .header-brand { flex: 1 1 0; min-width: 0; }
 }
 
 /* ═══════════════════════════════════════════════
