@@ -2,7 +2,7 @@
 
 **Thème WordPress Full Site Editing** du club photo SPIPHOTO de Gournay-en-Bray : mode sombre par défaut, palette olive & mauve prune, mise en page magazine pensée pour la photographie.
 
-Version actuelle : **1.5.2** (voir l'en-tête de `style.css`).
+Version actuelle : **1.5.3** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -152,6 +152,9 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ---
 
 ## 📝 Changelog
+
+### 1.5.3 — nuage de mots-clés
+- Nuage de mots-clés : 50 mots-clés au lieu de 30 dans la colonne de droite (`parts/sidebar.html`) et de 25 sous les articles (`templates/single.html`), soit tous les mots-clés du site (48 en production)
 
 ### 1.5.2 — ménage
 - Modèle `patterns/footer-partners.php` supprimé : la copie en base du pied de page qui l'appelait a été réinitialisée en production, et `parts/footer.html` ne l'utilise plus depuis la 1.5.0
