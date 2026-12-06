@@ -2,9 +2,9 @@
 
 **Thème WordPress Full Site Editing** du club photo SPIPHOTO de Gournay-en-Bray : mode sombre par défaut, palette olive & mauve prune, mise en page magazine pensée pour la photographie.
 
-> **Réutilisation.** Ce thème est d'abord celui de [www.spiphoto.fr](https://www.spiphoto.fr). Il est libre (GPL v2 ou ultérieure) et s'installe sur n'importe quel site WordPress, mais certains contenus sont propres au club et sont à adapter : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site).
+> **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont pour l'instant en français ; une version anglaise traduisible est prévue.
 
-Version actuelle : **1.5.5** (voir l'en-tête de `style.css`).
+Version actuelle : **1.6.0** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -76,7 +76,6 @@ spiphoto_web/
 │   ├── blank.html       # Contenu seul, sans en-tête ni pied de page
 │   └── 404.html         # Page introuvable
 ├── patterns/            # Compositions (une par fichier, en-tête Title/Slug/Categories)
-├── menus/               # Menus de navigation livrés avec le thème (créés s'ils manquent)
 ├── parts/
 │   ├── header.html      # En-tête + bouton Jour/Nuit
 │   └── footer.html      # Pied de page
@@ -99,11 +98,11 @@ Les menus sont des menus Navigation (objets `wp_navigation`) désignés **par le
 
 | Emplacement | Classe du bloc | Slug du menu | Fichier de référence |
 |---|---|---|---|
-| Barre supérieure (visiteurs) | `topbar-navigation` | `menu-principal` | `menus/menu-principal.html` |
-| Barre supérieure (membres connectés) | `topbar-navigation` | `loggedmenu` | `menus/loggedmenu.html` |
-| Barre des catégories | `cats-navigation` | `categorie` | `menus/categorie.html` |
+| Barre supérieure (visiteurs) | `topbar-navigation` | `menu-principal` | Accueil et pages |
+| Barre supérieure (membres connectés) | `topbar-navigation` | `loggedmenu` | Accueil, pages, connexion |
+| Barre des catégories | `cats-navigation` | `categorie` | Les 10 catégories principales |
 
-- **Création automatique** : à l'activation du thème, et à la première page d'administration après une mise à jour, le thème crée les menus absents à partir des fichiers `menus/*.html`. Un menu existant n'est jamais modifié : après une retouche dans l'éditeur, recopiez le menu dans son fichier pour que la version livrée avec le thème reste à jour.
+- **Création automatique** : à l'activation du thème, et à la première page d'administration après une mise à jour, le thème crée les menus absents avec le contenu ci-dessus, à modifier ensuite dans **Apparence → Éditeur → Navigation**. Un menu existant n'est jamais modifié. Le filtre `spiphoto_fse_menu_content` (contenu, slug) permet à une extension de fournir un autre contenu de départ.
 - **Liens portables** : chaque lien vers une page ou une catégorie porte son identifiant, et son adresse est recalculée à l'affichage sur le site courant (site local ou production). Les adresses enregistrées sont relatives (`/agenda/`) et servent de repli.
 - Le `ref` écrit dans `parts/header.html` ne sert qu'à l'éditeur du site local.
 
@@ -117,22 +116,42 @@ Les modifications faites dans **Apparence → Éditeur** sont enregistrées dans
 
 | Logiciel  | Version minimum |
 |-----------|-----------------|
-| WordPress | 6.4 (testé jusqu'à 7.1) |
+| WordPress | 6.5 (testé jusqu'à 7.1) |
 | PHP       | 8.1 |
 
-Extension facultative : **Planche Contact** (0.3.0 ou plus), pour la pellicule des adhérents dans l'en-tête et les logos des partenaires dans le pied de page. Sans elle, ces deux emplacements ne s'affichent pas.
+Extension recommandée : **[Planche Contact](https://github.com/manubarnum/planche-contact)** (0.3.0 ou plus), libre et disponible sur GitHub. Elle présente les membres et les partenaires d'une association : pellicule des sites des adhérents dans l'en-tête, logos des partenaires dans le pied de page. Sans elle, ces deux emplacements ne s'affichent pas, et le thème fonctionne normalement.
 
 ---
 
 ## 🔁 Adapter le thème à un autre site
 
-Le thème est écrit en français et contient des textes propres au club, à remplacer dans **Apparence → Éditeur** (ou directement dans les fichiers) :
+**Réglages → Général**, section « Thème SPIPHOTO FSE » :
 
-- **Pied de page** (`parts/footer.html`) : présentation du club, « © SPIPHOTO 2004– », liens vers la carte du site, les mentions légales et la politique de cookies, mention de licence des photographies (CC BY-NC-ND 4.0) ;
-- **Menus** (`menus/*.html`) : ils pointent vers les pages et catégories de spiphoto.fr. Sur un autre site, les menus créés à l'activation sont à refaire dans l'éditeur ;
-- **Recherche** : le texte d'exemple du champ (« Randonnée, moto, Gerberoy… ») dans `parts/header.html` ;
-- **Composition « Infos pratiques »** (`patterns/practical-info.php`) : adresse à Gournay-en-Bray ;
-- **Copyright** : l'année de fin suit l'année en cours seulement si le texte commence par « © SPIPHOTO 2004– » (`functions.php`).
+| Réglage | Affichage | Vide |
+|---|---|---|
+| Présentation (pied de page) | Texte sous le nom du site | Rien n'est affiché |
+| Année de création | « © Nom du site 2004–2026 » | « © Nom du site 2026 » |
+| Licence des photographies | Mention en bas du pied de page (liens autorisés) | Rien n'est affiché |
+| Idées de recherche | Une par ligne, sous le champ de recherche ; les trois premières servent de texte d'exemple | Les 9 étiquettes les plus utilisées |
+
+Le nom et le slogan viennent de **Réglages → Général** (titre et slogan du site), le logo de l'éditeur du site. Après « Propulsé par WordPress », le pied de page affiche un lien vers la page de **Réglages → Confidentialité**, si elle est publiée.
+
+Les menus sont créés avec un contenu neutre (voir [Menus](#menus)). Les compositions « En-tête de page » et « Infos pratiques » contiennent des textes entre crochets à remplacer.
+
+### Pour les développeurs
+
+Chaque réglage passe par un filtre, appelé avec la valeur saisie (vide si rien n'est saisi) : une extension peut ainsi fournir les textes d'un site sans rien écrire en base. C'est ce que fait l'extension privée SPIPHOTO Site pour spiphoto.fr.
+
+| Filtre | Valeur |
+|---|---|
+| `spiphoto_fse_footer_about`, `spiphoto_fse_founding_year`, `spiphoto_fse_photo_license` | Texte du réglage |
+| `spiphoto_fse_search_ideas` | Tableau des idées de recherche |
+| `spiphoto_fse_search_placeholder` | Texte d'exemple du champ de recherche de l'en-tête |
+| `spiphoto_fse_footer_links` | Liens après « Propulsé par WordPress » : tableau de `['label' => …, 'url' => …]` |
+| `spiphoto_fse_menu_content` | Contenu de départ d'un menu créé par le thème (contenu, slug) |
+| `spiphoto_fse_schema_article` | Données structurées JSON-LD d'un article (schéma, article) |
+
+Les paragraphes du pied de page sont liés à ces réglages par une liaison de bloc (source `spiphoto-fse/site`, clés `footer_about`, `copyright`, `photo_license`).
 
 ---
 
@@ -178,6 +197,16 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ---
 
 ## 📝 Changelog
+
+### 1.6.0 — thème générique
+- **Nécessite SPIPHOTO Site 1.10.0** sur spiphoto.fr (textes et menus du club) : à installer avant cette version
+- Nouveaux réglages dans **Réglages → Général**, section « Thème SPIPHOTO FSE » : présentation du pied de page, année de création, licence des photographies, idées de recherche. Chacun passe par un filtre `spiphoto_fse_*`, que l'extension SPIPHOTO Site utilise pour fournir les textes du club
+- Pied de page : présentation, copyright et licence liés à ces réglages (liaison de blocs, source `spiphoto-fse/site`) ; copyright construit depuis le nom du site et l'année de création ; liens après « Propulsé par WordPress » : page de confidentialité par défaut, filtre `spiphoto_fse_footer_links`
+- Recherche : idées issues du réglage, du filtre ou des étiquettes les plus utilisées (la liste du club est passée dans SPIPHOTO Site) ; texte d'exemple de l'en-tête tiré des idées (filtre `spiphoto_fse_search_placeholder`) ; page 404 : « Rechercher sur <nom du site>… »
+- Menus : contenu neutre à la création (accueil et pages, catégories principales), filtre `spiphoto_fse_menu_content` ; les menus du club (`menus/`) sont passés dans SPIPHOTO Site. Les menus existants ne changent pas
+- Compositions « En-tête de page » et « Infos pratiques » : textes du club remplacés par des textes entre crochets
+- README : Planche Contact recommandée (lien GitHub), réglages et filtres documentés
+- WordPress 6.5 au minimum (liaisons de blocs)
 
 ### 1.5.5 — réutilisation par d'autres sites
 - Fichier `LICENSE` (GPL v2) et licences OFL des trois polices dans `assets/fonts/`

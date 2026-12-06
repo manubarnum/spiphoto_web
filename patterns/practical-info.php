@@ -28,7 +28,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>[Nom de la salle]<br>[Adresse]<br>76220 Gournay-en-Bray</p>
+<p>[Nom de la salle]<br>[Adresse]<br>[Code postal et ville]</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

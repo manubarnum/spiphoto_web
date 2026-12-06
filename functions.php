@@ -145,9 +145,11 @@ add_action('after_setup_theme', __NAMESPACE__ . '\\enqueue_editor_assets');
 // ─────────────────────────────────────────────
 // Les menus (objets wp_navigation) sont designes par leur slug, jamais par
 // leur identifiant : les identifiants different d'une installation a l'autre
-// (site local, production). Le contenu de reference est livre avec le theme
-// dans menus/<slug>.html ; les menus absents sont crees a l'activation du
-// theme, ou a la premiere visite de l'administration apres une mise a jour.
+// (site local, production). Les menus absents sont crees a l'activation du
+// theme, ou a la premiere visite de l'administration apres une mise a jour,
+// avec un contenu neutre (default_menu_content) que le filtre
+// spiphoto_fse_menu_content peut remplacer (l'extension SPIPHOTO Site y
+// fournit les menus du club). Un menu existant n'est jamais modifie.
 const NAV_MENUS = [
     'menu-principal' => 'Menu Principal', // barre superieure, visiteurs
     'loggedmenu'     => 'LoggedMenu',     // barre superieure, membres connectes
@@ -174,13 +176,53 @@ function nav_menu_id(string $slug): int {
     return $cache[$slug] = $ids ? (int) $ids[0] : 0;
 }
 
+/**
+ * Contenu neutre d'un menu cree par le theme : accueil et pages (barre
+ * superieure), plus connexion/deconnexion pour les membres connectes, et les
+ * dix categories principales (barre des categories).
+ */
+function default_menu_content(string $slug): string {
+    $home  = '<!-- wp:home-link {"label":"' . esc_attr__('Accueil', 'spiphoto-fse') . '"} /-->';
+    $pages = '<!-- wp:page-list /-->';
+    if ('menu-principal' === $slug) {
+        return $home . "\n\n" . $pages;
+    }
+    if ('loggedmenu' === $slug) {
+        return $home . "\n\n" . $pages . "\n\n" . '<!-- wp:loginout /-->';
+    }
+    if ('categorie' === $slug) {
+        $terms = get_terms([
+            'taxonomy'   => 'category',
+            'parent'     => 0,
+            'hide_empty' => true,
+            'orderby'    => 'count',
+            'order'      => 'DESC',
+            'number'     => 10,
+            'exclude'    => [(int) get_option('default_category')],
+        ]);
+        $links = [];
+        foreach (is_array($terms) ? $terms : [] as $term) {
+            $link    = get_term_link($term);
+            $links[] = '<!-- wp:navigation-link ' . wp_json_encode([
+                'label' => $term->name,
+                'type'  => 'category',
+                'id'    => $term->term_id,
+                'url'   => is_wp_error($link) ? '' : wp_make_link_relative($link),
+                'kind'  => 'taxonomy',
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ' /-->';
+        }
+        return implode("\n\n", $links);
+    }
+    return '';
+}
+
 function ensure_nav_menus(): void {
     foreach (NAV_MENUS as $slug => $title) {
         if (nav_menu_id($slug)) {
             continue;
         }
-        $file = get_theme_file_path('menus/' . $slug . '.html');
-        if (!is_readable($file)) {
+        $content = trim((string) apply_filters('spiphoto_fse_menu_content', default_menu_content($slug), $slug));
+        if ('' === $content) {
             continue;
         }
         wp_insert_post([
@@ -188,7 +230,7 @@ function ensure_nav_menus(): void {
             'post_name'    => $slug,
             'post_title'   => $title,
             'post_status'  => 'publish',
-            'post_content' => wp_slash(trim((string) file_get_contents($file))),
+            'post_content' => wp_slash($content),
         ]);
     }
 }
@@ -471,19 +513,32 @@ add_filter('query_loop_block_query_vars', function (array $query, $block): array
     return $query;
 }, 10, 2);
 
-// Recherche : idées de mots-clés. Une liste fixe, choisie pour donner de
-// vrais résultats sur le site (vérifié le 3 novembre 2026). Affichée sous le
-// champ de recherche quand on clique dedans, et sur la page de résultats
-// (bloc spiphoto/idees-recherche). Pour la changer : modifier la liste
-// ci-dessous, ou le filtre spiphoto_fse_search_ideas.
-const SEARCH_IDEAS = [
-    'Randonnée', 'Moto', 'Concert', 'Marché', 'Château', 'Tracteur',
-    'Fête du cheval', 'Gerberoy', 'Forges-les-Eaux',
-];
+// Recherche : idées de mots-clés, affichées sous le champ de recherche quand
+// on clique dedans, et sur la page de résultats (bloc spiphoto/idees-recherche).
+// Source : le réglage « Idées de recherche » (Réglages → Général), sinon le
+// filtre spiphoto_fse_search_ideas (l'extension SPIPHOTO Site y fournit la
+// liste du club), sinon les neuf étiquettes les plus utilisées.
+
+/** Toutes les idées de recherche, dans l'ordre. */
+function all_search_ideas(): array {
+    static $ideas = null;
+    if (null !== $ideas) return $ideas;
+    $lines = preg_split('/\R/', (string) get_option('spiphoto_fse_search_ideas', '')) ?: [];
+    $ideas = (array) apply_filters('spiphoto_fse_search_ideas', array_values(array_filter(array_map('trim', $lines))));
+    if (!$ideas) {
+        $ideas = get_transient('spiphoto_fse_popular_tags');
+        if (!is_array($ideas)) {
+            $terms = get_terms(['taxonomy' => 'post_tag', 'orderby' => 'count', 'order' => 'DESC', 'number' => 9, 'hide_empty' => true]);
+            $ideas = is_array($terms) ? wp_list_pluck($terms, 'name') : [];
+            set_transient('spiphoto_fse_popular_tags', $ideas, 12 * HOUR_IN_SECONDS);
+        }
+    }
+    return $ideas = array_values(array_filter($ideas, fn($i) => is_string($i) && '' !== trim($i)));
+}
 
 /** Mots-clés à proposer, sans celui qui vient d'être cherché. */
 function search_ideas(string $exclude = ''): array {
-    $ideas = (array) apply_filters('spiphoto_fse_search_ideas', SEARCH_IDEAS);
+    $ideas = all_search_ideas();
     $norm  = fn(string $t): string => remove_accents(mb_strtolower(trim($t)));
     $skip  = $norm($exclude);
     return array_values(array_filter($ideas, fn($i) => is_string($i) && $i !== '' && $norm($i) !== $skip));
@@ -501,6 +556,23 @@ function search_ideas_list(string $exclude = ''): string {
     }
     return $items === '' ? '' : '<ul class="sp-search-ideas__list">' . $items . '</ul>';
 }
+
+// Texte d'exemple des champs de recherche. En-tête : les trois premières idées
+// (« Randonnée, Moto, Concert… »), ou le filtre spiphoto_fse_search_placeholder.
+// Page 404 : « Rechercher sur <nom du site>… ».
+add_filter('render_block_data', function (array $block): array {
+    if ('core/search' !== ($block['blockName'] ?? '')) return $block;
+    $classes = ' ' . ($block['attrs']['className'] ?? '') . ' ';
+    if (str_contains($classes, ' topbar-search ') || str_contains($classes, ' sp-search-mobile ')) {
+        $ideas   = array_slice(all_search_ideas(), 0, 3);
+        $default = $ideas ? implode(', ', $ideas) . '…' : __('Rechercher…', 'spiphoto-fse');
+        $block['attrs']['placeholder'] = (string) apply_filters('spiphoto_fse_search_placeholder', $default);
+    } elseif (is_404()) {
+        /* translators: %s: site name */
+        $block['attrs']['placeholder'] = sprintf(__('Rechercher sur %s…', 'spiphoto-fse'), get_bloginfo('name'));
+    }
+    return $block;
+});
 
 // Champs de recherche de l'en-tête : un panneau d'idées, masqué, ouvert par
 // main.js quand on clique dans le champ encore vide.
@@ -561,11 +633,125 @@ add_filter('render_block_core/post-featured-image', function (string $html): str
     return preg_replace('/<img\b/', '<img fetchpriority="high"', $html, 1);
 });
 
-// Pied de page : l'année de fin du copyright (« © SPIPHOTO 2004–2026 », écrit
-// dans parts/footer.html) suit l'année en cours, sans modifier le modèle.
+// ─────────────────────────────────────────────
+// 3 ter. RÉGLAGES DU SITE (pied de page, recherche)
+// ─────────────────────────────────────────────
+// Ce qui est propre à chaque site est réglé dans Réglages → Général, section
+// « Thème SPIPHOTO FSE », et non écrit dans les modèles. Chaque valeur passe
+// par le filtre spiphoto_fse_<clé> : une extension peut fournir la valeur
+// d'un réglage resté vide (l'extension SPIPHOTO Site le fait pour le club).
+// Les paragraphes du pied de page y sont liés par une liaison de bloc
+// (source spiphoto-fse/site) ; un paragraphe sans valeur n'est pas affiché.
+
+/** Réglages texte : clé => [intitulé, aide, type de champ]. */
+function settings_fields(): array {
+    return [
+        'footer_about'  => [__('Présentation (pied de page)', 'spiphoto-fse'), __('Quelques lignes sous le nom du site. Laissez vide pour ne rien afficher.', 'spiphoto-fse'), 'textarea'],
+        'founding_year' => [__('Année de création', 'spiphoto-fse'), __('Début du copyright : « © Nom du site 2004–2026 ».', 'spiphoto-fse'), 'year'],
+        'photo_license' => [__('Licence des photographies', 'spiphoto-fse'), __('Mention en bas du pied de page. Liens autorisés (balise a).', 'spiphoto-fse'), 'textarea'],
+        'search_ideas'  => [__('Idées de recherche', 'spiphoto-fse'), __('Une par ligne, proposées sous le champ de recherche. Vide : les étiquettes les plus utilisées.', 'spiphoto-fse'), 'textarea'],
+    ];
+}
+
+/** Valeur d'un réglage, après le filtre spiphoto_fse_<clé>. */
+function setting(string $key): string {
+    return trim((string) apply_filters('spiphoto_fse_' . $key, (string) get_option('spiphoto_fse_' . $key, '')));
+}
+
+function sanitize_setting(string $key, $value): string {
+    $value = (string) $value;
+    return match ($key) {
+        'founding_year' => preg_match('/^\d{4}$/', trim($value)) ? trim($value) : '',
+        'photo_license' => trim(wp_kses($value, ['a' => ['href' => true, 'rel' => true, 'target' => true], 'em' => [], 'strong' => []])),
+        default         => trim(sanitize_textarea_field($value)),
+    };
+}
+
+add_action('admin_init', function (): void {
+    add_settings_section(
+        'spiphoto_fse',
+        __('Thème SPIPHOTO FSE', 'spiphoto-fse'),
+        static fn() => print('<p>' . esc_html__('Textes propres à ce site, affichés par le thème.', 'spiphoto-fse') . '</p>'),
+        'general'
+    );
+    foreach (settings_fields() as $key => [$label, $help, $type]) {
+        $option = 'spiphoto_fse_' . $key;
+        register_setting('general', $option, [
+            'type'              => 'string',
+            'default'           => '',
+            'sanitize_callback' => static fn($v) => sanitize_setting($key, $v),
+        ]);
+        add_settings_field($option, $label, static function () use ($key, $option, $help, $type): void {
+            // Valeur fournie par une extension quand le réglage est vide : en exemple.
+            $provided = 'search_ideas' === $key
+                ? implode("\n", (array) apply_filters('spiphoto_fse_search_ideas', []))
+                : (string) apply_filters('spiphoto_fse_' . $key, '');
+            $value = (string) get_option($option, '');
+            if ('year' === $type) {
+                printf('<input type="number" min="1800" max="2100" class="small-text" id="%1$s" name="%1$s" value="%2$s" placeholder="%3$s">',
+                    esc_attr($option), esc_attr($value), esc_attr($provided));
+            } else {
+                printf('<textarea class="large-text" rows="3" id="%1$s" name="%1$s" placeholder="%3$s">%2$s</textarea>',
+                    esc_attr($option), esc_textarea($value), esc_attr($provided));
+            }
+            echo '<p class="description">' . esc_html($help);
+            if ('' === $value && '' !== $provided) {
+                echo ' ' . esc_html__('Valeur actuelle fournie par une extension : en grisé dans le champ.', 'spiphoto-fse');
+            }
+            echo '</p>';
+        }, 'general', 'spiphoto_fse', ['label_for' => $option]);
+    }
+});
+
+/**
+ * Valeur d'une clé de la source de liaison spiphoto-fse/site : footer_about,
+ * photo_license, ou copyright (« © Nom 2004–2026 · Propulsé par WordPress »,
+ * suivi des liens du filtre spiphoto_fse_footer_links ; par défaut, la page
+ * de confidentialité de Réglages → Confidentialité).
+ */
+function site_value(string $key): string {
+    if ('footer_about' === $key) {
+        return esc_html(setting('footer_about'));
+    }
+    if ('photo_license' === $key) {
+        return sanitize_setting('photo_license', setting('photo_license'));
+    }
+    if ('copyright' !== $key) {
+        return '';
+    }
+    $year  = (int) wp_date('Y');
+    $start = (int) setting('founding_year');
+    $years = ($start && $start < $year) ? $start . '–' . $year : (string) $year;
+    $parts = [
+        esc_html('© ' . get_bloginfo('name') . ' ' . $years),
+        esc_html__('Propulsé par WordPress', 'spiphoto-fse'),
+    ];
+    $links   = [];
+    $privacy = (int) get_option('wp_page_for_privacy_policy');
+    if ($privacy && 'publish' === get_post_status($privacy)) {
+        $links[] = ['label' => get_the_title($privacy), 'url' => get_permalink($privacy)];
+    }
+    foreach ((array) apply_filters('spiphoto_fse_footer_links', $links) as $link) {
+        if (!empty($link['label']) && !empty($link['url'])) {
+            $parts[] = sprintf('<a href="%s">%s</a>', esc_url($link['url']), esc_html($link['label']));
+        }
+    }
+    return implode(' · ', $parts);
+}
+
+add_action('init', function (): void {
+    if (!function_exists('register_block_bindings_source')) return;
+    register_block_bindings_source('spiphoto-fse/site', [
+        'label'              => __('Réglages du thème', 'spiphoto-fse'),
+        'get_value_callback' => static fn(array $args): string => site_value((string) ($args['key'] ?? '')),
+    ]);
+});
+
+// Paragraphe lié à un réglage vide : rien n'est affiché.
 add_filter('render_block_core/paragraph', function (string $html, array $block): string {
-    if (!str_contains(' ' . ($block['attrs']['className'] ?? '') . ' ', ' footer-copyright ')) return $html;
-    return preg_replace('/(© SPIPHOTO 2004–)\d{4}/u', '${1}' . wp_date('Y'), $html, 1) ?? $html;
+    $binding = $block['attrs']['metadata']['bindings']['content'] ?? null;
+    if (($binding['source'] ?? '') !== 'spiphoto-fse/site') return $html;
+    return '' === site_value((string) ($binding['args']['key'] ?? '')) ? '' : $html;
 }, 10, 2);
 
 // Extension Planche Contact absente (thème installé sur un autre site) : la
