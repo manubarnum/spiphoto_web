@@ -623,6 +623,9 @@ add_filter('render_block_core/post-featured-image', function (string $html): str
 // Les paragraphes du pied de page y sont liés par une liaison de bloc
 // (source spiphoto-fse/site) ; un paragraphe sans valeur n'est pas affiché.
 
+/** Dépôt du thème, en lien dans le pied de page. */
+const THEME_REPOSITORY = 'https://github.com/manubarnum/spiphoto_web';
+
 /** Réglages texte : clé => [intitulé, aide, type de champ]. */
 function settings_fields(): array {
     return [
@@ -685,9 +688,10 @@ add_action('admin_init', function (): void {
 
 /**
  * Valeur d'une clé de la source de liaison spiphoto-fse/site : footer_about,
- * photo_license, ou copyright (« © Nom 2004–2026 · Propulsé par WordPress »,
- * suivi des liens du filtre spiphoto_fse_footer_links ; par défaut, la page
- * de confidentialité de Réglages → Confidentialité).
+ * photo_license, ou copyright (« © Nom 2004–2026 · Propulsé par WordPress ·
+ * Thème SPIPHOTO FSE », ce dernier en lien vers le dépôt GitHub, suivi des
+ * liens du filtre spiphoto_fse_footer_links ; par défaut, la page de
+ * confidentialité de Réglages → Confidentialité).
  */
 function site_value(string $key): string {
     if ('footer_about' === $key) {
@@ -705,6 +709,8 @@ function site_value(string $key): string {
     $parts = [
         esc_html('© ' . get_bloginfo('name') . ' ' . $years),
         esc_html__('Powered by WordPress', 'spiphoto-fse'),
+        // Crédit du thème, en dur : le thème est libre et se trouve sur GitHub.
+        sprintf('<a href="%s">%s</a>', esc_url(THEME_REPOSITORY), esc_html__('SPIPHOTO FSE theme', 'spiphoto-fse')),
     ];
     $links   = [];
     $privacy = (int) get_option('wp_page_for_privacy_policy');

@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.7.0** (voir l'en-tête de `style.css`).
+Version actuelle : **1.7.1** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -139,7 +139,7 @@ Extension recommandée : **[Planche Contact](https://github.com/manubarnum/planc
 | Licence des photographies | Mention en bas du pied de page (liens autorisés) | Rien n'est affiché |
 | Idées de recherche | Une par ligne, sous le champ de recherche ; les trois premières servent de texte d'exemple | Les 9 étiquettes les plus utilisées |
 
-Le nom et le slogan viennent de **Réglages → Général** (titre et slogan du site), le logo de l'éditeur du site. Après « Propulsé par WordPress », le pied de page affiche un lien vers la page de **Réglages → Confidentialité**, si elle est publiée.
+Le nom et le slogan viennent de **Réglages → Général** (titre et slogan du site), le logo de l'éditeur du site. Après « Propulsé par WordPress · Thème SPIPHOTO FSE » (lien vers ce dépôt), le pied de page affiche un lien vers la page de **Réglages → Confidentialité**, si elle est publiée.
 
 Les menus sont créés avec un contenu neutre (voir [Menus](#menus)). Les compositions « En-tête de page » et « Infos pratiques » contiennent des textes entre crochets à remplacer.
 
@@ -212,6 +212,10 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ---
 
 ## 📝 Changelog
+
+### 1.7.1 — lien vers le dépôt
+- Pied de page : « Thème SPIPHOTO FSE », en lien vers le dépôt GitHub, après « Propulsé par WordPress »
+- `.gitattributes` : `bin/` et les fichiers Git exclus des archives (zip des versions publiées sur GitHub)
 
 ### 1.7.0 — thème traduisible (anglais, traduction française)
 - Textes source en anglais, traduction française livrée (`languages/fr_FR.po`, `.mo` et JSON des scripts de l'éditeur) : un site en français reste identique
