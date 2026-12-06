@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.7.1** (voir l'en-tête de `style.css`).
+Version actuelle : **1.7.2** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -174,7 +174,7 @@ Les textes source sont en anglais (domaine `spiphoto-fse`) ; la traduction fran�
 
 - Code du thème : **GNU GPL v2 ou ultérieure** (fichier `LICENSE`).
 - Polices Playfair Display, Source Serif 4 et DM Sans : **SIL Open Font License 1.1** (fichiers `assets/fonts/OFL-*.txt`).
-- Les photographies visibles dans `screenshot.jpg` appartiennent à leurs auteurs, adhérents de SPIPHOTO.
+- Photographies de `screenshot.jpg` : domaine public (CC0), [répertoire de photos WordPress](https://wordpress.org/photos/) : [vallée](https://wordpress.org/photos/?p=218975), [rue](https://wordpress.org/photos/?p=134430), [cheval](https://wordpress.org/photos/?p=251568), [escalier](https://wordpress.org/photos/?p=239782), [tournesol](https://wordpress.org/photos/?p=259510), [chapelle](https://wordpress.org/photos/?p=263132), [lampadaire](https://wordpress.org/photos/?p=253454), [herbes](https://wordpress.org/photos/?p=265744), [montagne](https://wordpress.org/photos/?p=257190), [paniers](https://wordpress.org/photos/?p=255457), [fleurs](https://wordpress.org/photos/?p=262447). Textes et noms de la capture fictifs.
 
 ---
 
@@ -212,6 +212,9 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ---
 
 ## 📝 Changelog
+
+### 1.7.2 — capture d'écran neutre
+- `screenshot.jpg` : site fictif « Photo Club » en anglais, photos du domaine public (répertoire de photos WordPress, CC0) ; plus aucune photo ni aucun nom d'adhérent de SPIPHOTO. Crédits dans « Licences »
 
 ### 1.7.1 — lien vers le dépôt
 - Pied de page : « Thème SPIPHOTO FSE », en lien vers le dépôt GitHub, après « Propulsé par WordPress »
