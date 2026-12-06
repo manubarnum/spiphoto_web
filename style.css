@@ -4,7 +4,7 @@ Theme URI:         https://github.com/manubarnum/spiphoto_web
 Author:            SPIPHOTO
 Author URI:        https://spiphoto.fr
 Description:       Full Site Editing theme for photography and community websites: dark mode by default, olive green and plum palette, magazine layout. Born for the SPIPHOTO photo club in Gournay-en-Bray, France.
-Version:           1.8.1
+Version:           1.8.2
 Requires at least: 6.5
 Tested up to:      7.1
 Requires PHP:      8.1
@@ -1038,11 +1038,12 @@ input::placeholder, textarea::placeholder { color: var(--sp-text-muted); }
   .site-footer .footer-partners { text-align: right; }
   .site-footer .footer-partners .plco-logos__list { justify-content: flex-end; }
 }
-/* Sous 900px, la grille des partenaires laisse place au diaporama de
-   Planche Contact (meme categorie, second code court de part-footer.php) :
-   un logo a la fois, carre, centre avec l'intitule « Partenaires ». */
+/* Sur telephone (600px et moins), la grille des partenaires laisse place
+   au diaporama de Planche Contact (meme categorie, second code court de
+   part-footer.php) : un logo a la fois, carre, centre avec l'intitule
+   « Partenaires ». Entre 601 et 900px, la grille reste, alignee a gauche. */
 .site-footer .footer-partners .plco-slideshow { display: none; }
-@media (max-width: 900px) {
+@media (max-width: 600px) {
   .site-footer .footer-partners .plco-logos { display: none; }
   .site-footer .footer-partners .footer-partners-label { text-align: center; }
   .site-footer .footer-partners .plco-slideshow {
