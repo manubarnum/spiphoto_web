@@ -1,11 +1,11 @@
 <?php
 /**
- * Title: Derniers articles en grille
+ * Title: Latest posts grid
  * Slug: spiphoto-fse/latest-posts-grid
  * Categories: spiphoto-fse-posts
- * Keywords: articles, derniers, grille, actualités, cartes
+ * Keywords: posts, latest, grid, news, cards
  * Block Types: core/query
- * Description: Titre de section et grille de trois colonnes des six derniers articles, au format des cartes de l'accueil.
+ * Description: Section title and a three-column grid of the six latest posts, styled like the home page cards.
  */
 ?>
 <!-- wp:group {"layout":{"type":"constrained","contentSize":"1200px"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|7","bottom":"var:preset|spacing|7"}}}} -->
@@ -13,7 +13,7 @@
 <!-- wp:group {"className":"section-header","layout":{"type":"default"}} -->
 <div class="wp-block-group section-header">
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Derniers articles</h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Latest posts', 'spiphoto-fse' ); ?></h2>
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
@@ -40,7 +40,7 @@
 
 <!-- wp:query-no-results -->
 <!-- wp:paragraph -->
-<p>Aucun article pour le moment.</p>
+<p><?php esc_html_e( 'No posts yet.', 'spiphoto-fse' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results -->
 </div>

@@ -13,42 +13,42 @@
                 {
                     "slug": "primary",
                     "color": "#4b5a22",
-                    "name": "Vert olive"
+                    "name": "Olive green"
                 },
                 {
                     "slug": "primary-dark",
                     "color": "#3a4519",
-                    "name": "Olive foncé"
+                    "name": "Dark olive"
                 },
                 {
                     "slug": "primary-light",
                     "color": "#6a7e30",
-                    "name": "Olive clair"
+                    "name": "Light olive"
                 },
                 {
                     "slug": "secondary",
                     "color": "#936893",
-                    "name": "Mauve prune"
+                    "name": "Plum mauve"
                 },
                 {
                     "slug": "secondary-dark",
                     "color": "#7a5579",
-                    "name": "Mauve foncé"
+                    "name": "Dark mauve"
                 },
                 {
                     "slug": "secondary-light",
                     "color": "#b08ab0",
-                    "name": "Mauve clair"
+                    "name": "Light mauve"
                 },
                 {
                     "slug": "outside",
                     "color": "#1f2416",
-                    "name": "Fond extérieur"
+                    "name": "Outside background"
                 },
                 {
                     "slug": "bg",
                     "color": "#0d0e09",
-                    "name": "Fond"
+                    "name": "Background"
                 },
                 {
                     "slug": "surface",
@@ -58,32 +58,32 @@
                 {
                     "slug": "surface-raised",
                     "color": "#1e2412",
-                    "name": "Surface haute"
+                    "name": "Raised surface"
                 },
                 {
                     "slug": "surface-top",
                     "color": "#252c15",
-                    "name": "Surface top"
+                    "name": "Top surface"
                 },
                 {
                     "slug": "border",
                     "color": "#2a3118",
-                    "name": "Bordure"
+                    "name": "Border"
                 },
                 {
                     "slug": "text",
                     "color": "#f2efe8",
-                    "name": "Texte principal"
+                    "name": "Main text"
                 },
                 {
                     "slug": "text-secondary",
                     "color": "#9e9a8e",
-                    "name": "Texte secondaire"
+                    "name": "Secondary text"
                 },
                 {
                     "slug": "text-muted",
                     "color": "#6b6860",
-                    "name": "Texte atténué"
+                    "name": "Muted text"
                 }
             ],
             "custom": true,
@@ -618,7 +618,7 @@
     "customTemplates": [
         {
             "name": "blank",
-            "title": "Vide",
+            "title": "Blank",
             "postTypes": [
                 "page",
                 "post"
@@ -626,14 +626,14 @@
         },
         {
             "name": "full-width",
-            "title": "Pleine largeur",
+            "title": "Full width",
             "postTypes": [
                 "page"
             ]
         },
         {
             "name": "no-sidebar",
-            "title": "Sans sidebar",
+            "title": "No sidebar",
             "postTypes": [
                 "page",
                 "post"
@@ -643,17 +643,17 @@
     "templateParts": [
         {
             "name": "header",
-            "title": "En-tête",
+            "title": "Header",
             "area": "header"
         },
         {
             "name": "footer",
-            "title": "Pied de page",
+            "title": "Footer",
             "area": "footer"
         },
         {
             "name": "sidebar",
-            "title": "Colonne de droite",
+            "title": "Right column",
             "area": "uncategorized"
         }
     ]

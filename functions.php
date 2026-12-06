@@ -91,6 +91,15 @@ function asset_version(string $relative): string {
     return is_file($file) ? $ver . '.' . filemtime($file) : $ver;
 }
 
+/**
+ * Texte traduit prêt à être placé dans les attributs JSON d'un commentaire de
+ * bloc (compositions patterns/*.php) : échappé comme WordPress sérialise les
+ * attributs (guillemets, <, >, &, --), sans les guillemets qui l'entourent.
+ */
+function json_attr(string $text): string {
+    return substr(serialize_block_attributes(['v' => $text]), 6, -2);
+}
+
 function enqueue_assets(): void {
 
     // Polices : servies localement depuis assets/fonts/ via theme.json (RGPD).
@@ -121,6 +130,9 @@ function enqueue_assets(): void {
             'searchPlaceholder' => __('Search articles…', 'spiphoto-fse'),
             'copyLink'          => __('Copy Link', 'spiphoto-fse'),
             'linkCopied'        => __('Copied!', 'spiphoto-fse'),
+            'toggleTheme'       => __('Toggle light/dark theme', 'spiphoto-fse'),
+            'day'               => __('Day', 'spiphoto-fse'),
+            'night'             => __('Night', 'spiphoto-fse'),
         ],
     ]);
 
@@ -150,11 +162,14 @@ add_action('after_setup_theme', __NAMESPACE__ . '\\enqueue_editor_assets');
 // avec un contenu neutre (default_menu_content) que le filtre
 // spiphoto_fse_menu_content peut remplacer (l'extension SPIPHOTO Site y
 // fournit les menus du club). Un menu existant n'est jamais modifie.
-const NAV_MENUS = [
-    'menu-principal' => 'Menu Principal', // barre superieure, visiteurs
-    'loggedmenu'     => 'LoggedMenu',     // barre superieure, membres connectes
-    'categorie'      => 'Catégorie',      // barre des categories
-];
+/** Menus du thème : slug (clé héritée, à ne pas renommer) => titre d'un menu créé. */
+function nav_menus(): array {
+    return [
+        'menu-principal' => __('Main menu', 'spiphoto-fse'),    // barre superieure, visiteurs
+        'loggedmenu'     => __('Members menu', 'spiphoto-fse'), // barre superieure, membres connectes
+        'categorie'      => __('Categories', 'spiphoto-fse'),   // barre des categories
+    ];
+}
 
 function nav_menu_id(string $slug): int {
     static $cache = [];
@@ -182,7 +197,7 @@ function nav_menu_id(string $slug): int {
  * dix categories principales (barre des categories).
  */
 function default_menu_content(string $slug): string {
-    $home  = '<!-- wp:home-link {"label":"' . esc_attr__('Accueil', 'spiphoto-fse') . '"} /-->';
+    $home  = '<!-- wp:home-link {"label":"' . esc_attr__('Home', 'spiphoto-fse') . '"} /-->';
     $pages = '<!-- wp:page-list /-->';
     if ('menu-principal' === $slug) {
         return $home . "\n\n" . $pages;
@@ -217,7 +232,7 @@ function default_menu_content(string $slug): string {
 }
 
 function ensure_nav_menus(): void {
-    foreach (NAV_MENUS as $slug => $title) {
+    foreach (nav_menus() as $slug => $title) {
         if (nav_menu_id($slug)) {
             continue;
         }
@@ -252,8 +267,8 @@ add_action('admin_init', function (): void {
 // remplace Conditional Menus, inoperant sur le bloc Navigation) et
 // cats-navigation. topbar-navigation-mobile (bouton du menu principal a
 // droite de la barre des categories, sous 900px) contient
-// « topbar-navigation » : il recoit le meme menu. Le « ref » ecrit dans parts/header.html ne sert plus que
-// dans l'editeur du site local.
+// « topbar-navigation » : il recoit le meme menu (le « ref » ecrit par
+// patterns/part-header.php sert surtout a l'editeur du site).
 function select_navigation_menu(array $block): array {
     if ('core/navigation' !== ($block['blockName'] ?? '')) {
         return $block;
@@ -272,52 +287,17 @@ function select_navigation_menu(array $block): array {
 }
 add_filter('render_block_data', __NAMESPACE__ . '\\select_navigation_menu');
 
-// Même choix dans l'éditeur du site : le « ref » écrit dans parts/header.html
-// est l'identifiant du menu sur le site local. Ailleurs (production), il ne
-// désigne aucun menu et l'éditeur affiche « Le menu de navigation a été
-// supprimé ou n'est pas disponible ». On le remplace, dans le contenu des
-// modèles fournis à l'éditeur, par l'identifiant du menu de même slug
-// (barre supérieure : menu des visiteurs).
-function fix_navigation_refs(string $content): string {
-    if (!str_contains($content, 'wp:navigation')) {
-        return $content;
-    }
-    return (string) preg_replace_callback(
-        '/<!-- wp:navigation (\{.*?\}) \/?-->/',
-        static function (array $m): string {
-            $attrs = json_decode($m[1], true);
-            $class = is_array($attrs) ? (string) ($attrs['className'] ?? '') : '';
-            $slug  = str_contains($class, 'topbar-navigation') ? 'menu-principal'
-                : (str_contains($class, 'cats-navigation') ? 'categorie' : '');
-            $id = $slug ? nav_menu_id($slug) : 0;
-            if (!$id || !preg_match('/"ref":\d+/', $m[0])) {
-                return $m[0];
-            }
-            return (string) preg_replace('/"ref":\d+/', '"ref":' . $id, $m[0], 1);
-        },
-        $content
-    );
-}
-
-function fix_template_navigation_refs($template) {
-    if ($template instanceof \WP_Block_Template && is_string($template->content)) {
-        $template->content = fix_navigation_refs($template->content);
-    }
-    return $template;
-}
-add_filter('get_block_file_template', __NAMESPACE__ . '\\fix_template_navigation_refs');
-add_filter('get_block_template', __NAMESPACE__ . '\\fix_template_navigation_refs');
-add_filter('get_block_templates', function (array $templates): array {
-    return array_map(__NAMESPACE__ . '\\fix_template_navigation_refs', $templates);
-});
+// Dans l'éditeur du site, le « ref » des menus de l'en-tête est calculé par la
+// composition patterns/part-header.php (identifiant du menu de même slug sur
+// le site courant) : il désigne toujours un menu existant.
 
 // Sur telephone, deux boutons de menu cote a cote (categories a gauche,
 // menu principal a droite) : WordPress les nomme tous deux « Ouvrir le
 // menu ». On precise lequel pour les lecteurs d'ecran.
 add_filter('render_block_core/navigation', function (string $html, array $block): string {
     $class = $block['attrs']['className'] ?? '';
-    $label = str_contains($class, 'topbar-navigation-mobile') ? 'Ouvrir le menu principal'
-        : (str_contains($class, 'cats-navigation') ? 'Ouvrir le menu des catégories' : '');
+    $label = str_contains($class, 'topbar-navigation-mobile') ? __('Open main menu', 'spiphoto-fse')
+        : (str_contains($class, 'cats-navigation') ? __('Open categories menu', 'spiphoto-fse') : '');
     if ('' === $label) {
         return $html;
     }
@@ -565,11 +545,11 @@ add_filter('render_block_data', function (array $block): array {
     $classes = ' ' . ($block['attrs']['className'] ?? '') . ' ';
     if (str_contains($classes, ' topbar-search ') || str_contains($classes, ' sp-search-mobile ')) {
         $ideas   = array_slice(all_search_ideas(), 0, 3);
-        $default = $ideas ? implode(', ', $ideas) . '…' : __('Rechercher…', 'spiphoto-fse');
+        $default = $ideas ? implode(', ', $ideas) . '…' : __('Search…', 'spiphoto-fse');
         $block['attrs']['placeholder'] = (string) apply_filters('spiphoto_fse_search_placeholder', $default);
     } elseif (is_404()) {
         /* translators: %s: site name */
-        $block['attrs']['placeholder'] = sprintf(__('Rechercher sur %s…', 'spiphoto-fse'), get_bloginfo('name'));
+        $block['attrs']['placeholder'] = sprintf(__('Search %s…', 'spiphoto-fse'), get_bloginfo('name'));
     }
     return $block;
 });
@@ -589,7 +569,7 @@ add_filter('render_block_core/search', function (string $html, array $block): st
     $panel = sprintf(
         '<div class="sp-search-suggest" id="sp-search-suggest-%d" hidden><p class="sp-search-suggest__label">%s</p>%s</div>',
         ++$n,
-        esc_html__('Idées de recherche', 'spiphoto-fse'),
+        esc_html__('Search ideas', 'spiphoto-fse'),
         $list
     );
     return substr_replace($html, $panel, $pos, 0);
@@ -606,7 +586,7 @@ function render_search_ideas(array $attributes): string {
     return sprintf(
         '<div %s><p class="sp-search-ideas__label">%s</p>%s</div>',
         get_block_wrapper_attributes(['class' => 'sp-search-ideas']),
-        esc_html($attributes['label'] ?? __('Idées de recherche :', 'spiphoto-fse')),
+        esc_html(($attributes['label'] ?? '') ?: __('Search ideas:', 'spiphoto-fse')),
         $list
     );
 }
@@ -646,10 +626,10 @@ add_filter('render_block_core/post-featured-image', function (string $html): str
 /** Réglages texte : clé => [intitulé, aide, type de champ]. */
 function settings_fields(): array {
     return [
-        'footer_about'  => [__('Présentation (pied de page)', 'spiphoto-fse'), __('Quelques lignes sous le nom du site. Laissez vide pour ne rien afficher.', 'spiphoto-fse'), 'textarea'],
-        'founding_year' => [__('Année de création', 'spiphoto-fse'), __('Début du copyright : « © Nom du site 2004–2026 ».', 'spiphoto-fse'), 'year'],
-        'photo_license' => [__('Licence des photographies', 'spiphoto-fse'), __('Mention en bas du pied de page. Liens autorisés (balise a).', 'spiphoto-fse'), 'textarea'],
-        'search_ideas'  => [__('Idées de recherche', 'spiphoto-fse'), __('Une par ligne, proposées sous le champ de recherche. Vide : les étiquettes les plus utilisées.', 'spiphoto-fse'), 'textarea'],
+        'footer_about'  => [__('Introduction (footer)', 'spiphoto-fse'), __('A few lines under the site name. Leave empty to show nothing.', 'spiphoto-fse'), 'textarea'],
+        'founding_year' => [__('Year founded', 'spiphoto-fse'), __('Start of the copyright: “© Site name 2004–2026”.', 'spiphoto-fse'), 'year'],
+        'photo_license' => [__('Photo license', 'spiphoto-fse'), __('Notice at the bottom of the footer. Links allowed (a tag).', 'spiphoto-fse'), 'textarea'],
+        'search_ideas'  => [__('Search ideas', 'spiphoto-fse'), __('One per line, suggested under the search field. Empty: the most used tags.', 'spiphoto-fse'), 'textarea'],
     ];
 }
 
@@ -670,8 +650,8 @@ function sanitize_setting(string $key, $value): string {
 add_action('admin_init', function (): void {
     add_settings_section(
         'spiphoto_fse',
-        __('Thème SPIPHOTO FSE', 'spiphoto-fse'),
-        static fn() => print('<p>' . esc_html__('Textes propres à ce site, affichés par le thème.', 'spiphoto-fse') . '</p>'),
+        __('SPIPHOTO FSE theme', 'spiphoto-fse'),
+        static fn() => print('<p>' . esc_html__('Texts specific to this site, displayed by the theme.', 'spiphoto-fse') . '</p>'),
         'general'
     );
     foreach (settings_fields() as $key => [$label, $help, $type]) {
@@ -696,7 +676,7 @@ add_action('admin_init', function (): void {
             }
             echo '<p class="description">' . esc_html($help);
             if ('' === $value && '' !== $provided) {
-                echo ' ' . esc_html__('Valeur actuelle fournie par une extension : en grisé dans le champ.', 'spiphoto-fse');
+                echo ' ' . esc_html__('Current value provided by a plugin: greyed out in the field.', 'spiphoto-fse');
             }
             echo '</p>';
         }, 'general', 'spiphoto_fse', ['label_for' => $option]);
@@ -724,7 +704,7 @@ function site_value(string $key): string {
     $years = ($start && $start < $year) ? $start . '–' . $year : (string) $year;
     $parts = [
         esc_html('© ' . get_bloginfo('name') . ' ' . $years),
-        esc_html__('Propulsé par WordPress', 'spiphoto-fse'),
+        esc_html__('Powered by WordPress', 'spiphoto-fse'),
     ];
     $links   = [];
     $privacy = (int) get_option('wp_page_for_privacy_policy');
@@ -742,7 +722,7 @@ function site_value(string $key): string {
 add_action('init', function (): void {
     if (!function_exists('register_block_bindings_source')) return;
     register_block_bindings_source('spiphoto-fse/site', [
-        'label'              => __('Réglages du thème', 'spiphoto-fse'),
+        'label'              => __('Theme settings', 'spiphoto-fse'),
         'get_value_callback' => static fn(array $args): string => site_value((string) ($args['key'] ?? '')),
     ]);
 });
@@ -754,12 +734,19 @@ add_filter('render_block_core/paragraph', function (string $html, array $block):
     return '' === site_value((string) ($binding['args']['key'] ?? '')) ? '' : $html;
 }, 10, 2);
 
+// Bloc « Code court » : WordPress n'exécute pas le shortcode au rendu du bloc,
+// mais plus tard, sur le contenu de l'article ou de la partie de modèle. Dans
+// une composition (patterns/part-*.php), ce second passage n'a pas lieu : le
+// shortcode est donc exécuté ici. Sur le contenu déjà traité, le passage
+// suivant de WordPress ne trouve plus rien à faire.
 // Extension Planche Contact absente (thème installé sur un autre site) : la
 // pellicule de l'en-tête et la colonne « Partenaires » du pied de page ne
 // s'affichent pas, au lieu du texte brut « [planche_contact …] ».
 add_filter('render_block_core/shortcode', function (string $html, array $block): string {
-    if (shortcode_exists('planche_contact') || !str_contains($block['innerHTML'] ?? '', '[planche_contact')) return $html;
-    return '';
+    if (!shortcode_exists('planche_contact') && str_contains($block['innerHTML'] ?? '', '[planche_contact')) return '';
+    // Le bloc a déjà entouré le shortcode d'un paragraphe (wpautop) : on le retire,
+    // comme WordPress, pour ne pas placer la pellicule (nav) dans un <p>.
+    return do_shortcode(shortcode_unautop($html));
 }, 10, 2);
 add_filter('render_block_core/column', function (string $html, array $block): string {
     if (shortcode_exists('planche_contact')) return $html;
@@ -767,7 +754,7 @@ add_filter('render_block_core/column', function (string $html, array $block): st
 }, 10, 2);
 
 // Recherche : 9 résultats par page, soit trois rangées complètes sur la
-// grille de trois colonnes (templates/search.html). Le réglage général
+// grille de trois colonnes (patterns/template-search.php). Le réglage général
 // « articles par page » (8) reste valable ailleurs : les archives, sur deux
 // colonnes, y gardent quatre rangées complètes.
 add_action('pre_get_posts', function (\WP_Query $query): void {
@@ -888,9 +875,9 @@ add_action('init', __NAMESPACE__ . '\\register_block_styles');
 // Categorie 'spiphoto-fse-cta' retiree le 24/10/2026 : sa seule composition
 // (Rejoindre le club) a ete supprimee, et une categorie vide ne sert a rien.
 function register_pattern_categories(): void {
-    register_block_pattern_category('spiphoto-fse-headers',  ['label' => __('SPIPHOTO – En-têtes',  'spiphoto-fse')]);
+    register_block_pattern_category('spiphoto-fse-headers',  ['label' => __('SPIPHOTO – Headers', 'spiphoto-fse')]);
     register_block_pattern_category('spiphoto-fse-sections', ['label' => __('SPIPHOTO – Sections', 'spiphoto-fse')]);
-    register_block_pattern_category('spiphoto-fse-posts',    ['label' => __('SPIPHOTO – Articles',    'spiphoto-fse')]);
+    register_block_pattern_category('spiphoto-fse-posts',    ['label' => __('SPIPHOTO – Posts', 'spiphoto-fse')]);
 }
 add_action('init', __NAMESPACE__ . '\\register_pattern_categories');
 

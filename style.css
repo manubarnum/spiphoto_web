@@ -3,8 +3,8 @@ Theme Name:        SPIPHOTO FSE
 Theme URI:         https://github.com/manubarnum/spiphoto_web
 Author:            SPIPHOTO
 Author URI:        https://spiphoto.fr
-Description:       Thème Full Site Editing pour les sites de photographie et d'associations : mode sombre par défaut, palette olive & mauve prune, mise en page magazine. Né pour le club photo SPIPHOTO de Gournay-en-Bray.
-Version:           1.6.0
+Description:       Full Site Editing theme for photography and community websites: dark mode by default, olive green and plum palette, magazine layout. Born for the SPIPHOTO photo club in Gournay-en-Bray, France.
+Version:           1.7.0
 Requires at least: 6.5
 Tested up to:      7.1
 Requires PHP:      8.1
@@ -786,7 +786,7 @@ html[data-theme="light"] .post-card .wp-block-post-featured-image::after { opaci
 .entry-content > :has(> .mgl-root) { max-width: none; }
 
 /* Article : texte (avec la photo a la une en tete) et galerie cote a cote,
-   30/70 (templates/single.html). Les galeries sont retirees du texte au rendu et
+   30/70 (patterns/template-single.php). Les galeries sont retirees du texte au rendu et
    affichees par le bloc spiphoto/galerie-article (voir functions.php). */
 .sp-article-colonnes { align-items: flex-start; }
 .sp-article-texte { min-width: 0; align-self: flex-start; } /* defilement synchronise avec la galerie : main.js */
