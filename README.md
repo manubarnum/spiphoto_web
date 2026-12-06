@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.7.2** (voir l'en-tête de `style.css`).
+Version actuelle : **1.8.0** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -20,7 +20,6 @@ Version actuelle : **1.7.2** (voir l'en-tête de `style.css`).
 ### Performance
 - Polices **hébergées localement** (`assets/fonts/`, woff2), sans appel à Google Fonts (RGPD) ; les deux polices critiques sont préchargées
 - JavaScript vanilla, sans dépendance, chargé en `defer`
-- Scripts WordPress inutiles retirés (emoji, oEmbed, wlwmanifest, RSD)
 
 ### Accessibilité
 - Lien d'évitement vers le contenu
@@ -28,9 +27,9 @@ Version actuelle : **1.7.2** (voir l'en-tête de `style.css`).
 - Respect de `prefers-reduced-motion` : les animations d'apparition sont alors entièrement désactivées
 - Lisibilité vérifiée en mode sombre et en mode clair
 
-### SEO & sécurité
-- Données structurées JSON-LD (Schema.org `Article`) sur les articles
-- En-têtes HTTP de sécurité (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`)
+### Référencement
+- Fil d'Ariane balisé en Schema.org `BreadcrumbList` (microdonnées)
+- Les données structurées des articles (JSON-LD), le nettoyage de l'en-tête HTML et les en-têtes HTTP de sécurité relèvent d'une extension (SEO, sécurité, performance), comme le demandent les règles des thèmes WordPress
 
 ### Interface
 - Animations discrètes, au service des photos :
@@ -64,7 +63,8 @@ spiphoto_web/
 ├── LICENSE            # GPL v2
 ├── screenshot.jpg     # Capture d'écran (Apparence → Thèmes)
 ├── theme.json         # Palette, typographies, espacements, templates personnalisés
-├── functions.php      # Setup, scripts, menu membres, styles de blocs, SEO, sécurité
+├── functions.php      # Setup, scripts, menus, réglages, styles de blocs, galerie et idées de recherche
+├── readme.txt         # Présentation au format wordpress.org (en anglais)
 ├── templates/
 │   ├── index.html       # Accueil (mise en avant + grille + barre latérale)
 │   ├── single.html      # Article
@@ -154,7 +154,14 @@ Chaque réglage passe par un filtre, appelé avec la valeur saisie (vide si rien
 | `spiphoto_fse_search_placeholder` | Texte d'exemple du champ de recherche de l'en-tête |
 | `spiphoto_fse_footer_links` | Liens après « Propulsé par WordPress » : tableau de `['label' => …, 'url' => …]` |
 | `spiphoto_fse_menu_content` | Contenu de départ d'un menu créé par le thème (contenu, slug) |
-| `spiphoto_fse_schema_article` | Données structurées JSON-LD d'un article (schéma, article) |
+
+Le modèle d'article et la page de résultats utilisent des groupes dont le thème complète le contenu au rendu, d'après leur classe (« Classes CSS additionnelles ») :
+
+| Classe du groupe | Rendu |
+|---|---|
+| `sp-article-galerie` | Les galeries de l'article (son contenu, un texte d'aide, est remplacé) ; rien sans galerie. À associer à un bloc Contenu de classe `sp-galerie-a-part`, qui les retire du texte |
+| `sp-search-ideas` | Son paragraphe sert de libellé, suivi des idées de recherche en liens |
+| `sp-search-ideas--results` | En plus de `sp-search-ideas` : seulement si la recherche a des résultats |
 
 Les paragraphes du pied de page sont liés à ces réglages par une liaison de bloc (source `spiphoto-fse/site`, clés `footer_about`, `copyright`, `photo_license`).
 
@@ -212,6 +219,12 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ---
 
 ## 📝 Changelog
+
+### 1.8.0 — règles des thèmes WordPress (Theme Check)
+- Blocs « Galerie de l'article » et « Idées de recherche » remplacés par des groupes (classes `sp-article-galerie`, `sp-search-ideas`, `sp-search-ideas--results`) complétés au rendu : un thème ne doit pas déclarer ses propres blocs. Affichage inchangé ; dossier `blocks/` supprimé
+- Retirés du thème, car réservés aux extensions : suppression des émojis, des liens oEmbed, de wlwmanifest et de RSD ; en-têtes HTTP de sécurité ; données structurées JSON-LD des articles (filtre `spiphoto_fse_schema_article` supprimé). Pour spiphoto.fr, l'extension SPIPHOTO Site 1.11.0 reprend les deux premiers, et SEO Engine produit déjà le JSON-LD
+- `readme.txt` au format wordpress.org (description, crédits, licences, changelog)
+- Étiquettes du thème corrigées (`dark`, `magazine` et `block-themes` n'existent plus ou pas) ; ajout de `translation-ready`, `block-patterns`, `block-styles`, etc.
 
 ### 1.7.2 — capture d'écran neutre
 - `screenshot.jpg` : site fictif « Photo Club » en anglais, photos du domaine public (répertoire de photos WordPress, CC0) ; plus aucune photo ni aucun nom d'adhérent de SPIPHOTO. Crédits dans « Licences »

@@ -354,7 +354,7 @@ add_filter('block_core_navigation_render_inner_blocks', __NAMESPACE__ . '\\resol
 // Le modèle d'article affiche le texte et la galerie côte à côte. Les
 // galeries restent dans le contenu de l'article (rien n'est modifié en base) :
 // le bloc « Contenu » qui porte la classe sp-galerie-a-part les retire au
-// rendu, et le bloc spiphoto/galerie-article les affiche dans l'autre colonne.
+// rendu, et le groupe sp-article-galerie les affiche dans l'autre colonne.
 // Un article sans bloc galerie s'affiche sur une seule colonne.
 
 const GALLERY_BLOCKS = ['meow-gallery/gallery', 'core/gallery'];
@@ -411,31 +411,48 @@ add_filter('render_block', function (string $html, array $block): string {
     return $html;
 }, 10, 2);
 
-function render_article_gallery(array $attributes, string $content, $block): string {
-    $post_id = (int) ($block->context['postId'] ?? get_the_ID());
+/** Le bloc porte-t-il cette classe (réglage « Classes CSS additionnelles ») ? */
+function block_has_class(array $block, string $class): bool {
+    return str_contains(' ' . ($block['attrs']['className'] ?? '') . ' ', ' ' . $class . ' ');
+}
+
+/**
+ * Groupe dont le thème remplace le contenu au rendu : sa balise ouvrante (avec
+ * les réglages de l'éditeur : ancre, couleurs…), sans les classes de mise en
+ * page, puis le contenu donné, puis la balise fermante.
+ */
+function replace_group_content(string $html, array $block, string $content): string {
+    if (!preg_match('/^\s*(<[a-z]+\b[^>]*>)/i', $html, $m)) return $html;
+    $tag = new \WP_HTML_Tag_Processor($m[1]);
+    if ($tag->next_tag()) {
+        foreach (['is-layout-flow', 'wp-block-group-is-layout-flow', 'is-layout-constrained', 'wp-block-group-is-layout-constrained'] as $class) {
+            $tag->remove_class($class);
+        }
+    }
+    $name = preg_replace('/[^a-z0-9]/', '', strtolower($block['attrs']['tagName'] ?? 'div')) ?: 'div';
+    return $tag->get_updated_html() . $content . '</' . $name . '>';
+}
+
+// Groupe « sp-article-galerie » (colonne de droite du modèle d'article) : son
+// contenu, un texte d'aide pour l'éditeur, est remplacé par les galeries de
+// l'article. Sans galerie, rien n'est affiché.
+add_filter('render_block_core/group', function (string $html, array $block): string {
+    if (!block_has_class($block, 'sp-article-galerie')) return $html;
+
+    $post_id = is_singular() ? (int) get_queried_object_id() : (int) get_the_ID();
     if (!$post_id) return '';
 
-    $html = '';
+    $galleries = '';
     foreach (post_gallery_blocks($post_id) as $gallery) {
-        $html .= render_block($gallery);
+        $galleries .= render_block($gallery);
     }
     // Le bloc Meow Gallery enregistre un shortcode [gallery ids="…"] que
     // WordPress ne traite d'ordinaire qu'avec le contenu de l'article.
-    $html = do_shortcode($html);
-    if (trim($html) === '') return '';
+    $galleries = do_shortcode($galleries);
+    if (trim($galleries) === '') return '';
 
-    return sprintf(
-        '<div %s>%s</div>',
-        get_block_wrapper_attributes(['class' => 'sp-article-galerie']),
-        $html
-    );
-}
-
-add_action('init', function (): void {
-    register_block_type(get_template_directory() . '/blocks/galerie-article', [
-        'render_callback' => __NAMESPACE__ . '\\render_article_gallery',
-    ]);
-});
+    return replace_group_content($html, $block, $galleries);
+}, 10, 2);
 
 // « À lire aussi » (requête n° 20 du modèle d'article) : d'abord les articles
 // qui partagent à la fois un lieu (étiquette) et une catégorie avec l'article
@@ -494,7 +511,7 @@ add_filter('query_loop_block_query_vars', function (array $query, $block): array
 }, 10, 2);
 
 // Recherche : idées de mots-clés, affichées sous le champ de recherche quand
-// on clique dedans, et sur la page de résultats (bloc spiphoto/idees-recherche).
+// on clique dedans, et sur la page de résultats (groupes sp-search-ideas).
 // Source : le réglage « Idées de recherche » (Réglages → Général), sinon le
 // filtre spiphoto_fse_search_ideas (l'extension SPIPHOTO Site y fournit la
 // liste du club), sinon les neuf étiquettes les plus utilisées.
@@ -575,27 +592,24 @@ add_filter('render_block_core/search', function (string $html, array $block): st
     return substr_replace($html, $panel, $pos, 0);
 }, 10, 2);
 
-// Bloc « Idées de recherche » (page de résultats). when = « results » : seulement
-// s'il y a des résultats (sinon le bloc placé dans « Aucun résultat » prend le relais).
-function render_search_ideas(array $attributes): string {
-    if (($attributes['when'] ?? 'always') === 'results' && !(int) ($GLOBALS['wp_query']->found_posts ?? 0)) {
+// Groupes « sp-search-ideas » (page de résultats) : leur paragraphe sert de
+// libellé, la liste des idées est ajoutée au rendu. Avec la classe
+// « sp-search-ideas--results », seulement s'il y a des résultats (sinon le
+// groupe placé dans « Aucun résultat » prend le relais).
+add_filter('render_block_core/group', function (string $html, array $block): string {
+    if (!block_has_class($block, 'sp-search-ideas')) return $html;
+    if (block_has_class($block, 'sp-search-ideas--results') && !(int) ($GLOBALS['wp_query']->found_posts ?? 0)) {
         return '';
     }
     $list = search_ideas_list(get_search_query(false));
     if ($list === '') return '';
-    return sprintf(
-        '<div %s><p class="sp-search-ideas__label">%s</p>%s</div>',
-        get_block_wrapper_attributes(['class' => 'sp-search-ideas']),
-        esc_html(($attributes['label'] ?? '') ?: __('Search ideas:', 'spiphoto-fse')),
-        $list
-    );
-}
 
-add_action('init', function (): void {
-    register_block_type(get_template_directory() . '/blocks/idees-recherche', [
-        'render_callback' => __NAMESPACE__ . '\\render_search_ideas',
-    ]);
-});
+    $inner = '';
+    foreach ($block['innerBlocks'] ?? [] as $inner_block) {
+        $inner .= render_block($inner_block);
+    }
+    return replace_group_content($html, $block, trim($inner) . $list);
+}, 10, 2);
 
 // Première image à la une des pages de liste (accueil, archives, recherche) :
 // c'est le plus grand élément visible au chargement (LCP). WordPress la marque
@@ -915,20 +929,9 @@ add_action('wp_footer', __NAMESPACE__ . '\\inject_ui_elements');
 // 10. PERFORMANCE
 // ─────────────────────────────────────────────
 
-// Remove emoji scripts (unnecessary).
-remove_action('wp_head',             'print_emoji_detection_script', 7);
-remove_action('admin_print_scripts', 'print_emoji_detection_script');
-remove_action('wp_print_styles',     'print_emoji_styles');
-remove_action('admin_print_styles',  'print_emoji_styles');
-
-// Remove oEmbed.
-remove_action('wp_head', 'wp_oembed_add_discovery_links');
-
-// Remove wlwmanifest.
-remove_action('wp_head', 'wlwmanifest_link');
-
-// Remove RSD.
-remove_action('wp_head', 'rsd_link');
+// Émojis, liens oEmbed, wlwmanifest, RSD et en-têtes de sécurité : retirés du
+// thème en 1.8.0 (une extension doit s'en charger ; pour spiphoto.fr,
+// l'extension SPIPHOTO Site). Le JSON-LD Article aussi : SEO Engine le produit.
 
 // Resource hints.
 // Resource hints Google Fonts retires le 21/10/2026 : polices servies localement.
@@ -951,45 +954,6 @@ function preload_critical_fonts(): void {
 add_action('wp_head', __NAMESPACE__ . '\\preload_critical_fonts', 2);
 
 // ─────────────────────────────────────────────
-// 11. STRUCTURED DATA (JSON-LD)
-// ─────────────────────────────────────────────
-function output_schema(): void {
-    if (!is_singular('post')) return;
-
-    $post     = get_post();
-    $author   = get_the_author_meta('display_name', $post->post_author);
-    $pub_date = get_the_date('c', $post);
-    $mod_date = get_the_modified_date('c', $post);
-    $img_src  = get_the_post_thumbnail_url($post->ID, 'spiphoto-hero');
-
-    $schema = [
-        '@context'         => 'https://schema.org',
-        '@type'            => 'Article',
-        'headline'         => get_the_title($post->ID),
-        'author'           => ['@type' => 'Person', 'name' => $author],
-        'datePublished'    => $pub_date,
-        'dateModified'     => $mod_date,
-        'publisher'        => [
-            '@type' => 'Organization',
-            'name'  => get_bloginfo('name'),
-            'logo'  => ['@type' => 'ImageObject', 'url' => get_site_icon_url()],
-        ],
-        'description'      => wp_strip_all_tags(get_the_excerpt($post->ID)),
-        'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => get_permalink($post->ID)],
-    ];
-
-    if ($img_src) {
-        $schema['image'] = $img_src;
-    }
-
-    // Point d'extension : le plugin SPIPHOTO Site y ajoute contentLocation.
-    $schema = apply_filters('spiphoto_fse_schema_article', $schema, $post);
-
-    echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
-}
-add_action('wp_head', __NAMESPACE__ . '\\output_schema');
-
-// ─────────────────────────────────────────────
 // 12. EXCERPT LENGTH
 // ─────────────────────────────────────────────
 function excerpt_length(): int {
@@ -1001,18 +965,6 @@ function excerpt_more(string $more): string {
     return '…';
 }
 add_filter('excerpt_more', __NAMESPACE__ . '\\excerpt_more');
-
-// ─────────────────────────────────────────────
-// 13. SECURITY HEADERS (via wp_headers filter)
-// ─────────────────────────────────────────────
-function security_headers(array $headers): array {
-    $headers['X-Content-Type-Options'] = 'nosniff';
-    $headers['X-Frame-Options']        = 'SAMEORIGIN';
-    $headers['Referrer-Policy']        = 'strict-origin-when-cross-origin';
-    $headers['Permissions-Policy']     = 'camera=(), microphone=(), geolocation=()';
-    return $headers;
-}
-add_filter('wp_headers', __NAMESPACE__ . '\\security_headers');
 
 // Section 14 (AJAX load more) retiree le 21/10/2026 : aucun bouton
 // [data-action="load-more"] n'existait dans les templates ni en base,

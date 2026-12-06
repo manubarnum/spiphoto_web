@@ -14,7 +14,11 @@
   <!-- wp:group {"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"},"className":"section-header"} -->
   <div class="wp-block-group section-header">
     <!-- wp:query-title {"type":"search","style":{"typography":{"fontFamily":"var(--wp--preset--font-family--playfair)","fontWeight":"800","fontSize":"clamp(1.5rem,3vw,2rem)"},"color":{"text":"var(--sp-text)"}}} /-->
-    <!-- wp:spiphoto/idees-recherche {"label":"<?php echo \SpiphotoFSE\json_attr( __( 'Other ideas:', 'spiphoto-fse' ) ); ?>","when":"results"} /-->
+    <!-- wp:group {"className":"sp-search-ideas sp-search-ideas--results"} -->
+    <div class="wp-block-group sp-search-ideas sp-search-ideas--results"><!-- wp:paragraph {"className":"sp-search-ideas__label"} -->
+    <p class="sp-search-ideas__label"><?php esc_html_e( 'Other ideas:', 'spiphoto-fse' ); ?></p>
+    <!-- /wp:paragraph --></div>
+    <!-- /wp:group -->
   </div>
   <!-- /wp:group -->
   <!-- wp:query {"queryId":0,"query":{"perPage":9,"postType":"post","order":"desc","orderBy":"relevance","inherit":true}} -->
@@ -42,7 +46,11 @@
       <!-- wp:paragraph -->
       <p><?php esc_html_e( 'No results for your search.', 'spiphoto-fse' ); ?></p>
       <!-- /wp:paragraph -->
-      <!-- wp:spiphoto/idees-recherche {"label":"<?php echo \SpiphotoFSE\json_attr( __( 'Try instead:', 'spiphoto-fse' ) ); ?>"} /-->
+      <!-- wp:group {"className":"sp-search-ideas"} -->
+      <div class="wp-block-group sp-search-ideas"><!-- wp:paragraph {"className":"sp-search-ideas__label"} -->
+      <p class="sp-search-ideas__label"><?php esc_html_e( 'Try instead:', 'spiphoto-fse' ); ?></p>
+      <!-- /wp:paragraph --></div>
+      <!-- /wp:group -->
     <!-- /wp:query-no-results -->
   </div>
   <!-- /wp:query -->

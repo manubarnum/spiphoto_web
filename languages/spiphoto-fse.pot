@@ -85,10 +85,6 @@ msgstr ""
 msgid "Search ideas"
 msgstr ""
 
-#: functions.php blocks/idees-recherche/editor.js
-msgid "Search ideas:"
-msgstr ""
-
 #: functions.php
 msgid "Introduction (footer)"
 msgstr ""
@@ -362,23 +358,15 @@ msgid "Tags:"
 msgstr ""
 
 #: patterns/template-single.php
+msgid "The galleries of the post appear here, beside its text."
+msgstr ""
+
+#: patterns/template-single.php
 msgid "Read also"
 msgstr ""
 
 #: patterns/template-single.php
 msgid "Places"
-msgstr ""
-
-#: blocks/galerie-article/editor.js
-msgid "Post gallery"
-msgstr ""
-
-#: blocks/galerie-article/editor.js
-msgid "The galleries placed in the post will be displayed here."
-msgstr ""
-
-#: blocks/idees-recherche/editor.js
-msgid "The search ideas will be displayed here."
 msgstr ""
 
 #. Description of the theme
@@ -599,26 +587,6 @@ msgstr ""
 #: theme.json
 msgctxt "Template part name"
 msgid "Right column"
-msgstr ""
-
-#: blocks/galerie-article/block.json
-msgctxt "block title"
-msgid "Post gallery"
-msgstr ""
-
-#: blocks/galerie-article/block.json
-msgctxt "block description"
-msgid "Displays the galleries of the post. To be paired with a Content block with the sp-galerie-a-part class, which removes them from the text."
-msgstr ""
-
-#: blocks/idees-recherche/block.json
-msgctxt "block title"
-msgid "Search ideas"
-msgstr ""
-
-#: blocks/idees-recherche/block.json
-msgctxt "block description"
-msgid "Keywords to try, as links to the search. The list is set in Settings → General (SPIPHOTO FSE theme)."
 msgstr ""
 
 #: patterns/latest-posts-grid.php
