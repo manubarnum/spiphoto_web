@@ -568,6 +568,18 @@ add_filter('render_block_core/paragraph', function (string $html, array $block):
     return preg_replace('/(© SPIPHOTO 2004–)\d{4}/u', '${1}' . wp_date('Y'), $html, 1) ?? $html;
 }, 10, 2);
 
+// Extension Planche Contact absente (thème installé sur un autre site) : la
+// pellicule de l'en-tête et la colonne « Partenaires » du pied de page ne
+// s'affichent pas, au lieu du texte brut « [planche_contact …] ».
+add_filter('render_block_core/shortcode', function (string $html, array $block): string {
+    if (shortcode_exists('planche_contact') || !str_contains($block['innerHTML'] ?? '', '[planche_contact')) return $html;
+    return '';
+}, 10, 2);
+add_filter('render_block_core/column', function (string $html, array $block): string {
+    if (shortcode_exists('planche_contact')) return $html;
+    return str_contains(' ' . ($block['attrs']['className'] ?? '') . ' ', ' footer-partners ') ? '' : $html;
+}, 10, 2);
+
 // Recherche : 9 résultats par page, soit trois rangées complètes sur la
 // grille de trois colonnes (templates/search.html). Le réglage général
 // « articles par page » (8) reste valable ailleurs : les archives, sur deux

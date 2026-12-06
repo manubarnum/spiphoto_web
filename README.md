@@ -2,7 +2,9 @@
 
 **Thème WordPress Full Site Editing** du club photo SPIPHOTO de Gournay-en-Bray : mode sombre par défaut, palette olive & mauve prune, mise en page magazine pensée pour la photographie.
 
-Version actuelle : **1.5.4** (voir l'en-tête de `style.css`).
+> **Réutilisation.** Ce thème est d'abord celui de [www.spiphoto.fr](https://www.spiphoto.fr). Il est libre (GPL v2 ou ultérieure) et s'installe sur n'importe quel site WordPress, mais certains contenus sont propres au club et sont à adapter : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site).
+
+Version actuelle : **1.5.5** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -59,6 +61,8 @@ Version actuelle : **1.5.4** (voir l'en-tête de `style.css`).
 ```
 spiphoto_web/
 ├── style.css          # En-tête du thème + styles globaux (dont le mode clair)
+├── LICENSE            # GPL v2
+├── screenshot.jpg     # Capture d'écran (Apparence → Thèmes)
 ├── theme.json         # Palette, typographies, espacements, templates personnalisés
 ├── functions.php      # Setup, scripts, menu membres, styles de blocs, SEO, sécurité
 ├── templates/
@@ -77,7 +81,7 @@ spiphoto_web/
 │   ├── header.html      # En-tête + bouton Jour/Nuit
 │   └── footer.html      # Pied de page
 └── assets/
-    ├── fonts/           # Playfair Display, Source Serif 4, DM Sans (woff2)
+    ├── fonts/           # Playfair Display, Source Serif 4, DM Sans (woff2 + licences OFL)
     └── js/main.js       # Comportements de l'interface
 ```
 
@@ -116,6 +120,28 @@ Les modifications faites dans **Apparence → Éditeur** sont enregistrées dans
 | WordPress | 6.4 (testé jusqu'à 7.1) |
 | PHP       | 8.1 |
 
+Extension facultative : **Planche Contact** (0.3.0 ou plus), pour la pellicule des adhérents dans l'en-tête et les logos des partenaires dans le pied de page. Sans elle, ces deux emplacements ne s'affichent pas.
+
+---
+
+## 🔁 Adapter le thème à un autre site
+
+Le thème est écrit en français et contient des textes propres au club, à remplacer dans **Apparence → Éditeur** (ou directement dans les fichiers) :
+
+- **Pied de page** (`parts/footer.html`) : présentation du club, « © SPIPHOTO 2004– », liens vers la carte du site, les mentions légales et la politique de cookies, mention de licence des photographies (CC BY-NC-ND 4.0) ;
+- **Menus** (`menus/*.html`) : ils pointent vers les pages et catégories de spiphoto.fr. Sur un autre site, les menus créés à l'activation sont à refaire dans l'éditeur ;
+- **Recherche** : le texte d'exemple du champ (« Randonnée, moto, Gerberoy… ») dans `parts/header.html` ;
+- **Composition « Infos pratiques »** (`patterns/practical-info.php`) : adresse à Gournay-en-Bray ;
+- **Copyright** : l'année de fin suit l'année en cours seulement si le texte commence par « © SPIPHOTO 2004– » (`functions.php`).
+
+---
+
+## ⚖️ Licences
+
+- Code du thème : **GNU GPL v2 ou ultérieure** (fichier `LICENSE`).
+- Polices Playfair Display, Source Serif 4 et DM Sans : **SIL Open Font License 1.1** (fichiers `assets/fonts/OFL-*.txt`).
+- Les photographies visibles dans `screenshot.jpg` appartiennent à leurs auteurs, adhérents de SPIPHOTO.
+
 ---
 
 ## 🎨 Palette de couleurs
@@ -152,6 +178,14 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ---
 
 ## 📝 Changelog
+
+### 1.5.5 — réutilisation par d'autres sites
+- Fichier `LICENSE` (GPL v2) et licences OFL des trois polices dans `assets/fonts/`
+- Sans l'extension Planche Contact, la pellicule de l'en-tête et la colonne « Partenaires » du pied de page ne s'affichent pas, au lieu du texte brut du shortcode
+- En-tête du thème : adresse du thème vers le dépôt GitHub (au lieu de la préproduction) ; étiquettes `translation-ready` et `accessibility-ready` retirées (le thème n'est pas traduisible et n'a pas été audité)
+- Capture d'écran en JPEG 1200 × 900 (148 Ko au lieu de 1 Mo en PNG)
+- README : sections « Adapter le thème à un autre site » et « Licences », extension facultative dans « Exigences »
+- `.gitignore` : ligne `.idea/*.bak*` séparée en `.idea/` et `*.bak*`
 
 ### 1.5.4 — nuage de mots-clés rétabli
 - Nuage de mots-clés ramené à 30 mots-clés dans la colonne de droite et 25 sous les articles : le nombre de mots-clés du nuage n'a aucun effet sur la carte, qui affiche toutes les étiquettes-communes ayant un article (extension spiphoto-site)
