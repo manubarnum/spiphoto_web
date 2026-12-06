@@ -1,1 +1,1 @@
-<?php return ['dependencies' => ['wp-blocks', 'wp-element', 'wp-block-editor'], 'version' => '1.4.17'];
+<?php return ['dependencies' => ['wp-blocks', 'wp-element', 'wp-block-editor', 'wp-i18n'], 'version' => '1.7.0'];

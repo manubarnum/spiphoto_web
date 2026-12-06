@@ -1,10 +1,10 @@
 <?php
 /**
- * Title: Infos pratiques
+ * Title: Practical information
  * Slug: spiphoto-fse/practical-info
  * Categories: spiphoto-fse-sections
- * Keywords: infos, pratique, lieu, horaires, réunion, contact, adresse
- * Description: Titre de section et trois cartes : où nous trouver, quand nous retrouver, comment nous contacter.
+ * Keywords: information, practical, place, hours, meeting, contact, address
+ * Description: Section title and three cards: where to find us, when to meet us, how to contact us.
  */
 ?>
 <!-- wp:group {"layout":{"type":"constrained"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|7","bottom":"var:preset|spacing|7"}}}} -->
@@ -12,7 +12,7 @@
 <!-- wp:group {"className":"section-header","layout":{"type":"default"}} -->
 <div class="wp-block-group section-header">
 <!-- wp:heading -->
-<h2 class="wp-block-heading">Infos pratiques</h2>
+<h2 class="wp-block-heading"><?php esc_html_e( 'Practical information', 'spiphoto-fse' ); ?></h2>
 <!-- /wp:heading -->
 </div>
 <!-- /wp:group -->
@@ -24,11 +24,11 @@
 <!-- wp:group {"className":"is-style-card","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-card">
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Où nous trouver</h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Where to find us', 'spiphoto-fse' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>[Nom de la salle]<br>[Adresse]<br>[Code postal et ville]</p>
+<p><?php esc_html_e( '[Venue name]', 'spiphoto-fse' ); ?><br><?php esc_html_e( '[Address]', 'spiphoto-fse' ); ?><br><?php esc_html_e( '[Postcode and town]', 'spiphoto-fse' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -40,11 +40,11 @@
 <!-- wp:group {"className":"is-style-card","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-card">
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Quand nous retrouver</h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'When to meet us', 'spiphoto-fse' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>[Jour et heure des réunions]<br>Hors vacances scolaires.</p>
+<p><?php esc_html_e( '[Meeting day and time]', 'spiphoto-fse' ); ?><br><?php esc_html_e( 'Except during school holidays.', 'spiphoto-fse' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -56,11 +56,11 @@
 <!-- wp:group {"className":"is-style-card","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-card">
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Nous contacter</h3>
+<h3 class="wp-block-heading"><?php esc_html_e( 'Contact us', 'spiphoto-fse' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>[Adresse e-mail du club]<br>Ou venez nous voir lors d'une réunion : la première séance est libre.</p>
+<p><?php esc_html_e( '[Email address]', 'spiphoto-fse' ); ?><br><?php esc_html_e( 'Or come and see us at a meeting: the first session is free.', 'spiphoto-fse' ); ?></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

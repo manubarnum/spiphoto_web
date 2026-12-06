@@ -323,12 +323,14 @@
       btn.type = 'button';
       btn.className = 'theme-toggle';
       btn.id = 'theme-toggle';
-      btn.setAttribute('aria-label', 'Basculer thème clair/sombre');
+      btn.setAttribute('aria-label', window.spiphotoFSE?.i18n?.toggleTheme || 'Toggle light/dark theme');
       btn.innerHTML =
         '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>' +
         '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>' +
-        '<span class="toggle-label-dark">Jour</span>' +
-        '<span class="toggle-label-light">Nuit</span>';
+        '<span class="toggle-label-dark"></span>' +
+        '<span class="toggle-label-light"></span>';
+      btn.querySelector('.toggle-label-dark').textContent = window.spiphotoFSE?.i18n?.day || 'Day';
+      btn.querySelector('.toggle-label-light').textContent = window.spiphotoFSE?.i18n?.night || 'Night';
       btn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
       document.body.appendChild(btn);
 

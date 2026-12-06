@@ -2,9 +2,9 @@
 
 **Thème WordPress Full Site Editing** du club photo SPIPHOTO de Gournay-en-Bray : mode sombre par défaut, palette olive & mauve prune, mise en page magazine pensée pour la photographie.
 
-> **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont pour l'instant en français ; une version anglaise traduisible est prévue.
+> **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.6.0** (voir l'en-tête de `style.css`).
+Version actuelle : **1.7.0** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -76,9 +76,14 @@ spiphoto_web/
 │   ├── blank.html       # Contenu seul, sans en-tête ni pied de page
 │   └── 404.html         # Page introuvable
 ├── patterns/            # Compositions (une par fichier, en-tête Title/Slug/Categories)
+│   ├── part-*.php       # Contenu des parties header, footer, sidebar (masquées dans l'inséreur)
+│   └── template-*.php   # Contenu des modèles 404, archive, index, search, single (masquées)
 ├── parts/
 │   ├── header.html      # En-tête + bouton Jour/Nuit
-│   └── footer.html      # Pied de page
+│   ├── footer.html      # Pied de page
+│   └── sidebar.html     # Colonne de droite
+├── languages/           # Catalogue (.pot) et traduction française (.po, .mo, .json)
+├── bin/i18n.py          # Mise à jour des traductions
 └── assets/
     ├── fonts/           # Playfair Display, Source Serif 4, DM Sans (woff2 + licences OFL)
     └── js/main.js       # Comportements de l'interface
@@ -104,7 +109,7 @@ Les menus sont des menus Navigation (objets `wp_navigation`) désignés **par le
 
 - **Création automatique** : à l'activation du thème, et à la première page d'administration après une mise à jour, le thème crée les menus absents avec le contenu ci-dessus, à modifier ensuite dans **Apparence → Éditeur → Navigation**. Un menu existant n'est jamais modifié. Le filtre `spiphoto_fse_menu_content` (contenu, slug) permet à une extension de fournir un autre contenu de départ.
 - **Liens portables** : chaque lien vers une page ou une catégorie porte son identifiant, et son adresse est recalculée à l'affichage sur le site courant (site local ou production). Les adresses enregistrées sont relatives (`/agenda/`) et servent de repli.
-- Le `ref` écrit dans `parts/header.html` ne sert qu'à l'éditeur du site local.
+- Dans l'en-tête (`patterns/part-header.php`), le `ref` de chaque bloc Navigation est l'identifiant du menu de même slug sur le site courant.
 
 ### Bon à savoir
 
@@ -155,6 +160,16 @@ Les paragraphes du pied de page sont liés à ces réglages par une liaison de b
 
 ---
 
+## 🌐 Traductions
+
+Les textes source sont en anglais (domaine `spiphoto-fse`) ; la traduction française est livrée dans `languages/`.
+
+- Les modèles et parties qui contiennent du texte (`header`, `footer`, `sidebar`, `404`, `archive`, `index`, `search`, `single`) ne font qu'appeler une composition masquée, `patterns/part-*.php` ou `patterns/template-*.php`, où chaque texte passe par `esc_html_e()` ou, dans les attributs d'un bloc, par `\SpiphotoFSE\json_attr( __() )`. **C'est dans ces compositions qu'on modifie la mise en page.**
+- Après un changement de texte : `python3 bin/i18n.py` (nécessite gettext et `pip install polib`). Le script met à jour `spiphoto-fse.pot` et `fr_FR.po`, liste les chaînes à traduire, puis compile `fr_FR.mo` et les fichiers JSON des scripts de l'éditeur. Compléter `fr_FR.po` (à la main ou avec Poedit) et relancer le script.
+- Pour une autre langue : partir de `languages/spiphoto-fse.pot`, enregistrer `languages/<locale>.po` et `.mo`.
+
+---
+
 ## ⚖️ Licences
 
 - Code du thème : **GNU GPL v2 ou ultérieure** (fichier `LICENSE`).
@@ -197,6 +212,15 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ---
 
 ## 📝 Changelog
+
+### 1.7.0 — thème traduisible (anglais, traduction française)
+- Textes source en anglais, traduction française livrée (`languages/fr_FR.po`, `.mo` et JSON des scripts de l'éditeur) : un site en français reste identique
+- Modèles et parties à texte (`header`, `footer`, `sidebar`, `404`, `archive`, `index`, `search`, `single`) : contenu déplacé dans des compositions masquées `patterns/part-*.php` et `patterns/template-*.php`, où les textes passent par les fonctions de traduction ; fonction `json_attr()` pour les textes dans les attributs de blocs
+- En-tête : le `ref` des menus est calculé dans la composition (menu de même slug sur le site courant) ; suppression de la correction des `ref` dans les modèles transmis à l'éditeur, devenue inutile
+- Traduits aussi : `theme.json` (couleurs, tailles, modèles et parties), titres et descriptions des blocs et des compositions, description du thème, styles de blocs, catégories de compositions, bouton Jour/Nuit, libellés d'accessibilité (retour en haut, progression de lecture, recherche : jusqu'ici en anglais sur le site)
+- Menus créés par le thème : titres traduisibles (« Menu principal », « Menu des membres », « Catégories ») ; les menus existants ne changent pas
+- Bloc « Idées de recherche » : libellé par défaut traduit (attribut `label` vide par défaut)
+- `bin/i18n.py` : mise à jour du catalogue et des traductions ; README : section « Traductions »
 
 ### 1.6.0 — thème générique
 - **Nécessite SPIPHOTO Site 1.10.0** sur spiphoto.fr (textes et menus du club) : à installer avant cette version

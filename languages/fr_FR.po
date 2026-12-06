@@ -1,0 +1,747 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: SPIPHOTO FSE\n"
+"Report-Msgid-Bugs-To: https://github.com/manubarnum/spiphoto_web/issues\n"
+"PO-Revision-Date: 2026-12-06 12:00+0100\n"
+"Last-Translator: SPIPHOTO\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: spiphoto-fse\n"
+
+#: functions.php
+msgid "Primary Navigation"
+msgstr "Navigation principale"
+
+#: functions.php
+msgid "Secondary Navigation"
+msgstr "Navigation secondaire"
+
+#: functions.php
+msgid "Footer Navigation"
+msgstr "Navigation du pied de page"
+
+#: functions.php
+msgid "Social Links"
+msgstr "Liens sociaux"
+
+#: functions.php
+msgid "Search articles…"
+msgstr "Rechercher des articles…"
+
+#: functions.php
+msgid "Copy Link"
+msgstr "Copier le lien"
+
+#: functions.php
+msgid "Copied!"
+msgstr "Copié !"
+
+#: functions.php
+msgid "Toggle light/dark theme"
+msgstr "Basculer thème clair/sombre"
+
+#: functions.php
+msgid "Day"
+msgstr "Jour"
+
+#: functions.php
+msgid "Night"
+msgstr "Nuit"
+
+#: functions.php
+msgid "Main menu"
+msgstr "Menu principal"
+
+#: functions.php
+msgid "Members menu"
+msgstr "Menu des membres"
+
+#: functions.php
+msgid "Categories"
+msgstr "Catégories"
+
+#: functions.php patterns/template-single.php
+msgid "Home"
+msgstr "Accueil"
+
+#: functions.php
+msgid "Open main menu"
+msgstr "Ouvrir le menu principal"
+
+#: functions.php
+msgid "Open categories menu"
+msgstr "Ouvrir le menu des catégories"
+
+#: functions.php patterns/part-header.php
+msgid "Search…"
+msgstr "Rechercher…"
+
+#. translators: %s: site name
+#: functions.php
+msgid "Search %s…"
+msgstr "Rechercher sur %s…"
+
+#: functions.php
+msgid "Search ideas"
+msgstr "Idées de recherche"
+
+#: functions.php blocks/idees-recherche/editor.js
+msgid "Search ideas:"
+msgstr "Idées de recherche :"
+
+#: functions.php
+msgid "Introduction (footer)"
+msgstr "Présentation (pied de page)"
+
+#: functions.php
+msgid "A few lines under the site name. Leave empty to show nothing."
+msgstr "Quelques lignes sous le nom du site. Laissez vide pour ne rien afficher."
+
+#: functions.php
+msgid "Year founded"
+msgstr "Année de création"
+
+#: functions.php
+msgid "Start of the copyright: “© Site name 2004–2026”."
+msgstr "Début du copyright : « © Nom du site 2004–2026 »."
+
+#: functions.php
+msgid "Photo license"
+msgstr "Licence des photographies"
+
+#: functions.php
+msgid "Notice at the bottom of the footer. Links allowed (a tag)."
+msgstr "Mention en bas du pied de page. Liens autorisés (balise a)."
+
+#: functions.php
+msgid "One per line, suggested under the search field. Empty: the most used tags."
+msgstr "Une par ligne, proposées sous le champ de recherche. Vide : les étiquettes les plus utilisées."
+
+#: functions.php
+msgid "SPIPHOTO FSE theme"
+msgstr "Thème SPIPHOTO FSE"
+
+#: functions.php
+msgid "Texts specific to this site, displayed by the theme."
+msgstr "Textes propres à ce site, affichés par le thème."
+
+#: functions.php
+msgid "Current value provided by a plugin: greyed out in the field."
+msgstr "Valeur actuelle fournie par une extension : en grisé dans le champ."
+
+#: functions.php
+msgid "Powered by WordPress"
+msgstr "Propulsé par WordPress"
+
+#: functions.php
+msgid "Theme settings"
+msgstr "Réglages du thème"
+
+#. translators: %d: minutes
+#: functions.php
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] "%d min de lecture"
+msgstr[1] "%d min de lecture"
+
+#: functions.php
+msgid "Breadcrumb"
+msgstr "Fil d'Ariane"
+
+#: functions.php
+msgid "Search: %s"
+msgstr "Recherche : %s"
+
+#: functions.php
+msgid "Outline"
+msgstr "Contour"
+
+#: functions.php
+msgid "Ghost"
+msgstr "Discret"
+
+#: functions.php
+msgid "Shadow"
+msgstr "Ombre"
+
+#: functions.php
+msgid "Card"
+msgstr "Carte"
+
+#: functions.php
+msgid "Pull Quote"
+msgstr "Citation en exergue"
+
+#: functions.php
+msgid "Check List"
+msgstr "Liste à coches"
+
+#: functions.php
+msgid "SPIPHOTO – Headers"
+msgstr "SPIPHOTO – En-têtes"
+
+#: functions.php
+msgid "SPIPHOTO – Sections"
+msgstr "SPIPHOTO – Sections"
+
+#: functions.php
+msgid "SPIPHOTO – Posts"
+msgstr "SPIPHOTO – Articles"
+
+#: functions.php
+msgid "Reading progress"
+msgstr "Progression de la lecture"
+
+#: functions.php
+msgid "Back to top"
+msgstr "Retour en haut"
+
+#: functions.php patterns/part-header.php patterns/template-404.php
+msgid "Search"
+msgstr "Rechercher"
+
+#: functions.php
+msgid "Close search"
+msgstr "Fermer la recherche"
+
+#: patterns/latest-posts-grid.php patterns/template-index.php
+msgid "Latest posts"
+msgstr "Derniers articles"
+
+#: patterns/latest-posts-grid.php
+msgid "No posts yet."
+msgstr "Aucun article pour le moment."
+
+#: patterns/page-header.php
+msgid "[Eyebrow]"
+msgstr "[Surtitre]"
+
+#: patterns/page-header.php
+msgid "Page title"
+msgstr "Titre de la page"
+
+#: patterns/page-header.php
+msgid "One or two sentences to introduce the page: what readers will find here and why it matters to them."
+msgstr "Une ou deux phrases pour présenter le contenu de la page : ce que le lecteur va y trouver et pourquoi cela le concerne."
+
+#: patterns/part-footer.php
+msgid "Site introduction (Settings → General)"
+msgstr "Présentation du site (Réglages → Général)"
+
+#: patterns/part-footer.php
+msgid "Partners"
+msgstr "Partenaires"
+
+#: patterns/part-footer.php
+msgid "© Site name · Powered by WordPress"
+msgstr "© Nom du site · Propulsé par WordPress"
+
+#: patterns/part-footer.php
+msgid "Photo license (Settings → General)"
+msgstr "Licence des photographies (Réglages → Général)"
+
+#: patterns/part-sidebar.php
+msgid "Sidebar"
+msgstr "Barre latérale"
+
+#: patterns/part-sidebar.php patterns/sticky-posts-list.php patterns/template-single.php
+msgid "Don't miss"
+msgstr "À ne pas manquer"
+
+#: patterns/part-sidebar.php patterns/sticky-posts-list.php
+msgid "No pinned posts yet."
+msgstr "Aucun article épinglé pour le moment."
+
+#: patterns/part-sidebar.php patterns/template-single.php
+msgid "Series"
+msgstr "Séries"
+
+#: patterns/part-sidebar.php
+msgid "Places & regions"
+msgstr "Lieux & régions"
+
+#: patterns/practical-info.php
+msgid "Practical information"
+msgstr "Infos pratiques"
+
+#: patterns/practical-info.php
+msgid "Where to find us"
+msgstr "Où nous trouver"
+
+#: patterns/practical-info.php
+msgid "[Venue name]"
+msgstr "[Nom de la salle]"
+
+#: patterns/practical-info.php
+msgid "[Address]"
+msgstr "[Adresse]"
+
+#: patterns/practical-info.php
+msgid "[Postcode and town]"
+msgstr "[Code postal et ville]"
+
+#: patterns/practical-info.php
+msgid "When to meet us"
+msgstr "Quand nous retrouver"
+
+#: patterns/practical-info.php
+msgid "[Meeting day and time]"
+msgstr "[Jour et heure des réunions]"
+
+#: patterns/practical-info.php
+msgid "Except during school holidays."
+msgstr "Hors vacances scolaires."
+
+#: patterns/practical-info.php
+msgid "Contact us"
+msgstr "Nous contacter"
+
+#: patterns/practical-info.php
+msgid "[Email address]"
+msgstr "[Adresse e-mail du club]"
+
+#: patterns/practical-info.php
+msgid "Or come and see us at a meeting: the first session is free."
+msgstr "Ou venez nous voir lors d'une réunion : la première séance est libre."
+
+#: patterns/template-404.php
+msgid "Page not found"
+msgstr "Page introuvable"
+
+#: patterns/template-404.php
+msgid "The page you are looking for does not exist or has been moved. Go back to the home page or try a search."
+msgstr "La page que vous cherchez n'existe pas ou a été déplacée. Retournez à l'accueil ou lancez une recherche."
+
+#: patterns/template-404.php
+msgid "Search the site…"
+msgstr "Rechercher sur le site…"
+
+#: patterns/template-404.php
+msgctxt "button"
+msgid "Search"
+msgstr "Chercher"
+
+#: patterns/template-404.php
+msgid "← Back to home"
+msgstr "← Retour à l'accueil"
+
+#: patterns/template-archive.php patterns/template-index.php patterns/template-search.php patterns/template-single.php
+msgid "← Previous"
+msgstr "← Précédent"
+
+#: patterns/template-archive.php patterns/template-index.php patterns/template-search.php patterns/template-single.php
+msgid "Next →"
+msgstr "Suivant →"
+
+#: patterns/template-archive.php
+msgid "No posts in this category."
+msgstr "Aucun article dans cette catégorie."
+
+#: patterns/template-index.php
+msgid "No posts found."
+msgstr "Aucun article trouvé."
+
+#: patterns/template-search.php
+msgid "Other ideas:"
+msgstr "Autres idées :"
+
+#: patterns/template-search.php
+msgid "No results for your search."
+msgstr "Aucun résultat pour votre recherche."
+
+#: patterns/template-search.php
+msgid "Try instead:"
+msgstr "Essayez plutôt :"
+
+#: patterns/template-single.php
+msgid "By"
+msgstr "Par"
+
+#: patterns/template-single.php
+msgid "Tags:"
+msgstr "Tags :"
+
+#: patterns/template-single.php
+msgid "Read also"
+msgstr "À lire aussi"
+
+#: patterns/template-single.php
+msgid "Places"
+msgstr "Lieux"
+
+#: blocks/galerie-article/editor.js
+msgid "Post gallery"
+msgstr "Galerie de l’article"
+
+#: blocks/galerie-article/editor.js
+msgid "The galleries placed in the post will be displayed here."
+msgstr "Les galeries placées dans l’article s’afficheront ici."
+
+#: blocks/idees-recherche/editor.js
+msgid "The search ideas will be displayed here."
+msgstr "Les idées de recherche s’afficheront ici."
+
+#. Description of the theme
+#: style.css
+msgid "Full Site Editing theme for photography and community websites: dark mode by default, olive green and plum palette, magazine layout. Born for the SPIPHOTO photo club in Gournay-en-Bray, France."
+msgstr "Thème Full Site Editing pour les sites de photographie et d'associations : mode sombre par défaut, palette olive & mauve prune, mise en page magazine. Né pour le club photo SPIPHOTO de Gournay-en-Bray."
+
+#: theme.json
+msgctxt "Color name"
+msgid "Olive green"
+msgstr "Vert olive"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Dark olive"
+msgstr "Olive foncé"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Light olive"
+msgstr "Olive clair"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Plum mauve"
+msgstr "Mauve prune"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Dark mauve"
+msgstr "Mauve foncé"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Light mauve"
+msgstr "Mauve clair"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Outside background"
+msgstr "Fond extérieur"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Background"
+msgstr "Fond"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface"
+msgstr "Surface"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Raised surface"
+msgstr "Surface haute"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Top surface"
+msgstr "Surface top"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Border"
+msgstr "Bordure"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Main text"
+msgstr "Texte principal"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Secondary text"
+msgstr "Texte secondaire"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Muted text"
+msgstr "Texte atténué"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "XS"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Petit"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "Moyen"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Grand"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "2XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "3XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "4XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "5XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Hero"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Playfair Display"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Source Serif 4"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "DM Sans"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "1"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "4"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "5"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "6"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "7"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "8"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "9"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Blank"
+msgstr "Vide"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Full width"
+msgstr "Pleine largeur"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "No sidebar"
+msgstr "Sans sidebar"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr "En-tête"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "Pied de page"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Right column"
+msgstr "Colonne de droite"
+
+#: blocks/galerie-article/block.json
+msgctxt "block title"
+msgid "Post gallery"
+msgstr "Galerie de l'article"
+
+#: blocks/galerie-article/block.json
+msgctxt "block description"
+msgid "Displays the galleries of the post. To be paired with a Content block with the sp-galerie-a-part class, which removes them from the text."
+msgstr "Affiche les galeries de l'article. À associer à un bloc Contenu portant la classe sp-galerie-a-part, qui les retire du texte."
+
+#: blocks/idees-recherche/block.json
+msgctxt "block title"
+msgid "Search ideas"
+msgstr "Idées de recherche"
+
+#: blocks/idees-recherche/block.json
+msgctxt "block description"
+msgid "Keywords to try, as links to the search. The list is set in Settings → General (SPIPHOTO FSE theme)."
+msgstr "Mots-clés à essayer, en liens vers la recherche. La liste se règle dans Réglages → Général (Thème SPIPHOTO FSE)."
+
+#: patterns/latest-posts-grid.php
+msgctxt "Pattern title"
+msgid "Latest posts grid"
+msgstr "Derniers articles en grille"
+
+#: patterns/latest-posts-grid.php
+msgctxt "Pattern description"
+msgid "Section title and a three-column grid of the six latest posts, styled like the home page cards."
+msgstr "Titre de section et grille de trois colonnes des six derniers articles, au format des cartes de l'accueil."
+
+#: patterns/page-header.php
+msgctxt "Pattern title"
+msgid "Page header"
+msgstr "En-tête de page"
+
+#: patterns/page-header.php
+msgctxt "Pattern description"
+msgid "Eyebrow, main title and lead paragraph, to open a page (about us, outings, membership…)."
+msgstr "Surtitre, titre principal et chapô, pour ouvrir une page (le club, les sorties, l'adhésion…)."
+
+#: patterns/part-footer.php
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr "Pied de page"
+
+#: patterns/part-footer.php
+msgctxt "Pattern description"
+msgid "Content of the footer template part, in a pattern so that its text can be translated."
+msgstr "Contenu de la partie « Pied de page », dans une composition pour que son texte soit traduisible."
+
+#: patterns/part-header.php
+msgctxt "Pattern title"
+msgid "Header"
+msgstr "En-tête"
+
+#: patterns/part-header.php
+msgctxt "Pattern description"
+msgid "Content of the header template part, in a pattern so that its text can be translated."
+msgstr "Contenu de la partie « En-tête », dans une composition pour que son texte soit traduisible."
+
+#: patterns/part-sidebar.php
+msgctxt "Pattern title"
+msgid "Right column"
+msgstr "Colonne de droite"
+
+#: patterns/part-sidebar.php
+msgctxt "Pattern description"
+msgid "Content of the sidebar template part, in a pattern so that its text can be translated."
+msgstr "Contenu de la partie « Colonne de droite », dans une composition pour que son texte soit traduisible."
+
+#: patterns/practical-info.php
+msgctxt "Pattern title"
+msgid "Practical information"
+msgstr "Infos pratiques"
+
+#: patterns/practical-info.php
+msgctxt "Pattern description"
+msgid "Section title and three cards: where to find us, when to meet us, how to contact us."
+msgstr "Titre de section et trois cartes : où nous trouver, quand nous retrouver, comment nous contacter."
+
+#: patterns/sticky-posts-list.php
+msgctxt "Pattern title"
+msgid "Don't miss (sticky posts)"
+msgstr "À ne pas manquer (articles épinglés)"
+
+#: patterns/sticky-posts-list.php
+msgctxt "Pattern description"
+msgid "Box listing the sticky posts, with thumbnail, category and date, like in the home page sidebar."
+msgstr "Encadré listant les articles épinglés, avec vignette, catégorie et date, comme dans la barre latérale de l'accueil."
+
+#: patterns/template-404.php
+msgctxt "Pattern title"
+msgid "Page not found"
+msgstr "Page introuvable"
+
+#: patterns/template-404.php
+msgctxt "Pattern description"
+msgid "Content of the 404 template, in a pattern so that its text can be translated."
+msgstr "Contenu du modèle « Page 404 », dans une composition pour que son texte soit traduisible."
+
+#: patterns/template-archive.php
+msgctxt "Pattern title"
+msgid "Archive"
+msgstr "Archive"
+
+#: patterns/template-archive.php
+msgctxt "Pattern description"
+msgid "Content of the archive template, in a pattern so that its text can be translated."
+msgstr "Contenu du modèle « Archive », dans une composition pour que son texte soit traduisible."
+
+#: patterns/template-index.php
+msgctxt "Pattern title"
+msgid "Blog home"
+msgstr "Accueil du blog"
+
+#: patterns/template-index.php
+msgctxt "Pattern description"
+msgid "Content of the index template, in a pattern so that its text can be translated."
+msgstr "Contenu du modèle « Index », dans une composition pour que son texte soit traduisible."
+
+#: patterns/template-search.php
+msgctxt "Pattern title"
+msgid "Search results"
+msgstr "Résultats de recherche"
+
+#: patterns/template-search.php
+msgctxt "Pattern description"
+msgid "Content of the search template, in a pattern so that its text can be translated."
+msgstr "Contenu du modèle « Résultats de recherche », dans une composition pour que son texte soit traduisible."
+
+#: patterns/template-single.php
+msgctxt "Pattern title"
+msgid "Single post"
+msgstr "Article seul"
+
+#: patterns/template-single.php
+msgctxt "Pattern description"
+msgid "Content of the single template, in a pattern so that its text can be translated."
+msgstr "Contenu du modèle « Article », dans une composition pour que son texte soit traduisible."

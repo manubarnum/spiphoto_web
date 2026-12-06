@@ -1,17 +1,17 @@
 <?php
 /**
- * Title: À ne pas manquer (articles épinglés)
+ * Title: Don't miss (sticky posts)
  * Slug: spiphoto-fse/sticky-posts-list
  * Categories: spiphoto-fse-posts
- * Keywords: épinglés, à la une, liste, sidebar, à ne pas manquer
+ * Keywords: sticky, featured, list, sidebar, don't miss
  * Block Types: core/query
- * Description: Encadré listant les articles épinglés, avec vignette, catégorie et date, comme dans la barre latérale de l'accueil.
+ * Description: Box listing the sticky posts, with thumbnail, category and date, like in the home page sidebar.
  */
 ?>
 <!-- wp:group {"className":"sidebar-widget","layout":{"type":"default"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|5","bottom":"var:preset|spacing|5","left":"var:preset|spacing|5","right":"var:preset|spacing|5"}}}} -->
 <div class="wp-block-group sidebar-widget" style="padding-top:var(--wp--preset--spacing--5);padding-right:var(--wp--preset--spacing--5);padding-bottom:var(--wp--preset--spacing--5);padding-left:var(--wp--preset--spacing--5)">
 <!-- wp:heading {"level":3,"className":"widget-title"} -->
-<h3 class="wp-block-heading widget-title">À ne pas manquer</h3>
+<h3 class="wp-block-heading widget-title"><?php esc_html_e( 'Don\'t miss', 'spiphoto-fse' ); ?></h3>
 <!-- /wp:heading -->
 
 <!-- wp:query {"queryId":22,"query":{"perPage":5,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"only","inherit":false}} -->
@@ -36,7 +36,7 @@
 
 <!-- wp:query-no-results -->
 <!-- wp:paragraph -->
-<p>Aucun article épinglé pour le moment.</p>
+<p><?php esc_html_e( 'No pinned posts yet.', 'spiphoto-fse' ); ?></p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results -->
 </div>
