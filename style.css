@@ -1040,17 +1040,18 @@ input::placeholder, textarea::placeholder { color: var(--sp-text-muted); }
 }
 /* Sous 900px, la grille des partenaires laisse place au diaporama de
    Planche Contact (meme categorie, second code court de part-footer.php) :
-   un logo a la fois, carre, cale a gauche comme le reste de la colonne. */
+   un logo a la fois, carre, centre avec l'intitule « Partenaires ». */
 .site-footer .footer-partners .plco-slideshow { display: none; }
 @media (max-width: 900px) {
   .site-footer .footer-partners .plco-logos { display: none; }
+  .site-footer .footer-partners .footer-partners-label { text-align: center; }
   .site-footer .footer-partners .plco-slideshow {
-    display: block; max-width: 140px; margin-inline: 0;
+    display: block; max-width: 140px; margin-inline: auto;
     --plco-slideshow-ratio: 1;
   }
   .site-footer .footer-partners .plco-slideshow__name {
     font-family: var(--wp--preset--font-family--dm-sans, sans-serif);
-    font-size: 0.75rem; color: var(--sp-text-muted); text-align: left;
+    font-size: 0.75rem; color: var(--sp-text-muted); text-align: center;
   }
 }
 /* Liens du pied de page de la meme couleur que le texte : souligne pour

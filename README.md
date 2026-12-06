@@ -221,7 +221,7 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ## 📝 Changelog
 
 ### 1.8.1 — diaporama des partenaires sur mobile
-- Sous 900px, la grille des partenaires du pied de page devient un diaporama (mode `diaporama` de Planche Contact) : un logo à la fois, carré, 140px au plus, aligné à gauche. Au-dessus de 900px, la grille est inchangée
+- Sous 900px, la grille des partenaires du pied de page devient un diaporama (mode `diaporama` de Planche Contact) : un logo à la fois, carré, 140px au plus, centré, comme l’intitulé « Partenaires ». Au-dessus de 900px, la grille est inchangée
 
 ### 1.8.0 — règles des thèmes WordPress (Theme Check)
 - Blocs « Galerie de l'article » et « Idées de recherche » remplacés par des groupes (classes `sp-article-galerie`, `sp-search-ideas`, `sp-search-ideas--results`) complétés au rendu : un thème ne doit pas déclarer ses propres blocs. Affichage inchangé ; dossier `blocks/` supprimé
