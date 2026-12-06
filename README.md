@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.8.1** (voir l'en-tête de `style.css`).
+Version actuelle : **1.8.2** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -219,6 +219,9 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ---
 
 ## 📝 Changelog
+
+### 1.8.2 — diaporama des partenaires sur téléphone seulement
+- Le diaporama des partenaires du pied de page ne remplace plus la grille qu'à 600px et moins (900px auparavant) : sur tablette, la grille reste
 
 ### 1.8.1 — diaporama des partenaires sur mobile
 - Sous 900px, la grille des partenaires du pied de page devient un diaporama (mode `diaporama` de Planche Contact) : un logo à la fois, carré, 140px au plus, centré, comme l’intitulé « Partenaires ». Au-dessus de 900px, la grille est inchangée
