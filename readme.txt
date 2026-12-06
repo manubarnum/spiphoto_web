@@ -3,7 +3,7 @@ Contributors: spiphoto
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,9 @@ Nothing to do: the post template takes the Gallery blocks of the post out of its
 No. These belong to plugins (SEO, security), as the WordPress theme guidelines require.
 
 == Changelog ==
+
+= 1.8.1 =
+* Footer partners: slideshow instead of the grid on small screens (Planche Contact).
 
 = 1.8.0 =
 * The post gallery and the search ideas are now Group blocks completed at render time (no custom block in the theme).

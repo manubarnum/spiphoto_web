@@ -33,6 +33,9 @@
 			<!-- wp:shortcode -->
 [planche_contact categorie="partenaire"]
 			<!-- /wp:shortcode -->
+			<!-- wp:shortcode -->
+[planche_contact categorie="partenaire" affichage="diaporama"]
+			<!-- /wp:shortcode -->
 		</div>
 		<!-- /wp:column -->
 
