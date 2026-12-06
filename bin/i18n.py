@@ -26,8 +26,9 @@ php = sorted(['functions.php'] + glob.glob('patterns/*.php'))
 subprocess.run(['xgettext', '--from-code=UTF-8', '-L', 'PHP', '--add-comments=translators', '--no-wrap',
                 *[f'--keyword={k}' for k in kw], '-o', f'{S}/php.pot', *php], check=True)
 js = sorted(glob.glob('blocks/*/editor.js'))
-subprocess.run(['xgettext', '--from-code=UTF-8', '-L', 'JavaScript', '--keyword=__:1', '--no-wrap',
-                '-o', f'{S}/js.pot', *js], check=True)
+if js:
+    subprocess.run(['xgettext', '--from-code=UTF-8', '-L', 'JavaScript', '--keyword=__:1', '--no-wrap',
+                    '-o', f'{S}/js.pot', *js], check=True)
 
 pot = polib.POFile(wrapwidth=0)
 pot.metadata = {
@@ -54,7 +55,7 @@ def add(msgid, ctx=None, ref=None, plural=None, comment=None):
         e.comment = comment
     pot.append(e)
 
-for f in (f'{S}/php.pot', f'{S}/js.pot'):
+for f in [f'{S}/php.pot'] + ([f'{S}/js.pot'] if js else []):
     for e in polib.pofile(f):
         for ref in (e.occurrences or [(None, None)]):
             add(e.msgid, e.msgctxt, ref[0], e.msgid_plural or None, e.comment or None)
@@ -115,6 +116,8 @@ subprocess.run(['msgfmt', '--check', '-o', 'languages/fr_FR.mo', 'languages/fr_F
 unused = [k for k in FR if k not in {((e.msgctxt + '\u0004') if e.msgctxt else '') + e.msgid for e in pot}]
 
 # 4. JSON for the editor scripts (one file per script, md5 of its path in the theme).
+for old in glob.glob('languages/spiphoto-fse-fr_FR-*.json'):
+    os.remove(old)
 for f in js:
     data = {'': {'domain': 'messages', 'lang': 'fr_FR', 'plural-forms': 'nplurals=2; plural=(n > 1);'}}
     for e in po:

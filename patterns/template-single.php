@@ -69,7 +69,11 @@
 
 		<!-- wp:column {"width":"70%","className":"sp-article-galerie-col"} -->
 		<div class="wp-block-column sp-article-galerie-col" style="flex-basis:70%">
-			<!-- wp:spiphoto/galerie-article /-->
+			<!-- wp:group {"className":"sp-article-galerie"} -->
+			<div class="wp-block-group sp-article-galerie"><!-- wp:paragraph {"className":"sp-article-galerie__placeholder"} -->
+			<p class="sp-article-galerie__placeholder"><?php esc_html_e( 'The galleries of the post appear here, beside its text.', 'spiphoto-fse' ); ?></p>
+			<!-- /wp:paragraph --></div>
+			<!-- /wp:group -->
 		</div>
 		<!-- /wp:column -->
 

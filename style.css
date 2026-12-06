@@ -4,14 +4,14 @@ Theme URI:         https://github.com/manubarnum/spiphoto_web
 Author:            SPIPHOTO
 Author URI:        https://spiphoto.fr
 Description:       Full Site Editing theme for photography and community websites: dark mode by default, olive green and plum palette, magazine layout. Born for the SPIPHOTO photo club in Gournay-en-Bray, France.
-Version:           1.7.2
+Version:           1.8.0
 Requires at least: 6.5
 Tested up to:      7.1
 Requires PHP:      8.1
 License:           GNU General Public License v2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain:       spiphoto-fse
-Tags:              full-site-editing, block-themes, news, magazine, photography, dark, two-columns, featured-images, custom-colors, custom-logo, custom-menu, editor-style, wide-blocks
+Tags:              full-site-editing, blog, news, photography, two-columns, right-sidebar, wide-blocks, block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-width-template, sticky-post, template-editing, translation-ready
 */
 
 /* ═══════════════════════════════════════════════
@@ -787,13 +787,15 @@ html[data-theme="light"] .post-card .wp-block-post-featured-image::after { opaci
 
 /* Article : texte (avec la photo a la une en tete) et galerie cote a cote,
    30/70 (patterns/template-single.php). Les galeries sont retirees du texte au rendu et
-   affichees par le bloc spiphoto/galerie-article (voir functions.php). */
+   affichees dans le groupe sp-article-galerie (voir functions.php). */
 .sp-article-colonnes { align-items: flex-start; }
 .sp-article-texte { min-width: 0; align-self: flex-start; } /* defilement synchronise avec la galerie : main.js */
 .sp-article-texte .entry-content > * { max-width: none; }
 .sp-article-galerie-col { min-width: 0; }
 .sp-article-galerie > * + * { margin-top: 2rem; }
 .sp-article-galerie .mgl-root { max-width: none; margin: 0; }
+/* Texte d'aide du groupe, visible seulement dans l'editeur (remplace au rendu). */
+.sp-article-galerie__placeholder { color: var(--sp-text-muted); font-style: italic; }
 /* Sans galerie : le texte reprend toute la ligne, a largeur de lecture. */
 .sp-article-sans-galerie .sp-article-galerie-col { display: none; }
 .sp-article-sans-galerie .sp-article-texte { flex-basis: 100% !important; max-width: 780px; margin-inline: auto; }
