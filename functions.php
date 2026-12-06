@@ -734,12 +734,17 @@ add_filter('render_block_core/paragraph', function (string $html, array $block):
     return '' === site_value((string) ($binding['args']['key'] ?? '')) ? '' : $html;
 }, 10, 2);
 
+// Bloc « Code court » : WordPress n'exécute pas le shortcode au rendu du bloc,
+// mais plus tard, sur le contenu de l'article ou de la partie de modèle. Dans
+// une composition (patterns/part-*.php), ce second passage n'a pas lieu : le
+// shortcode est donc exécuté ici. Sur le contenu déjà traité, le passage
+// suivant de WordPress ne trouve plus rien à faire.
 // Extension Planche Contact absente (thème installé sur un autre site) : la
 // pellicule de l'en-tête et la colonne « Partenaires » du pied de page ne
 // s'affichent pas, au lieu du texte brut « [planche_contact …] ».
 add_filter('render_block_core/shortcode', function (string $html, array $block): string {
-    if (shortcode_exists('planche_contact') || !str_contains($block['innerHTML'] ?? '', '[planche_contact')) return $html;
-    return '';
+    if (!shortcode_exists('planche_contact') && str_contains($block['innerHTML'] ?? '', '[planche_contact')) return '';
+    return do_shortcode($html);
 }, 10, 2);
 add_filter('render_block_core/column', function (string $html, array $block): string {
     if (shortcode_exists('planche_contact')) return $html;
