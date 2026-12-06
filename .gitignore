@@ -21,7 +21,8 @@ desktop.ini
 
 # IDE
 .vscode/
-.idea/*.bak*
+.idea/
+*.bak*
 
 # Claude Code
 CLAUDE.md
