@@ -744,7 +744,9 @@ add_filter('render_block_core/paragraph', function (string $html, array $block):
 // s'affichent pas, au lieu du texte brut « [planche_contact …] ».
 add_filter('render_block_core/shortcode', function (string $html, array $block): string {
     if (!shortcode_exists('planche_contact') && str_contains($block['innerHTML'] ?? '', '[planche_contact')) return '';
-    return do_shortcode($html);
+    // Le bloc a déjà entouré le shortcode d'un paragraphe (wpautop) : on le retire,
+    // comme WordPress, pour ne pas placer la pellicule (nav) dans un <p>.
+    return do_shortcode(shortcode_unautop($html));
 }, 10, 2);
 add_filter('render_block_core/column', function (string $html, array $block): string {
     if (shortcode_exists('planche_contact')) return $html;

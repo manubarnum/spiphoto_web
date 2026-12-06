@@ -151,7 +151,7 @@ msgstr[1] "%d min de lecture"
 
 #: functions.php
 msgid "Breadcrumb"
-msgstr "Fil d'Ariane"
+msgstr "Fil d’Ariane"
 
 #: functions.php
 msgid "Search: %s"
@@ -307,7 +307,7 @@ msgstr "[Adresse e-mail du club]"
 
 #: patterns/practical-info.php
 msgid "Or come and see us at a meeting: the first session is free."
-msgstr "Ou venez nous voir lors d'une réunion : la première séance est libre."
+msgstr "Ou venez nous voir lors d’une réunion : la première séance est libre."
 
 #: patterns/template-404.php
 msgid "Page not found"
@@ -315,7 +315,7 @@ msgstr "Page introuvable"
 
 #: patterns/template-404.php
 msgid "The page you are looking for does not exist or has been moved. Go back to the home page or try a search."
-msgstr "La page que vous cherchez n'existe pas ou a été déplacée. Retournez à l'accueil ou lancez une recherche."
+msgstr "La page que vous cherchez n’existe pas ou a été déplacée. Retournez à l’accueil ou lancez une recherche."
 
 #: patterns/template-404.php
 msgid "Search the site…"
@@ -328,7 +328,7 @@ msgstr "Chercher"
 
 #: patterns/template-404.php
 msgid "← Back to home"
-msgstr "← Retour à l'accueil"
+msgstr "← Retour à l’accueil"
 
 #: patterns/template-archive.php patterns/template-index.php patterns/template-search.php patterns/template-single.php
 msgid "← Previous"
