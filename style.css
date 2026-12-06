@@ -4,7 +4,7 @@ Theme URI:         https://github.com/manubarnum/spiphoto_web
 Author:            SPIPHOTO
 Author URI:        https://spiphoto.fr
 Description:       Full Site Editing theme for photography and community websites: dark mode by default, olive green and plum palette, magazine layout. Born for the SPIPHOTO photo club in Gournay-en-Bray, France.
-Version:           1.8.0
+Version:           1.8.1
 Requires at least: 6.5
 Tested up to:      7.1
 Requires PHP:      8.1
@@ -1037,6 +1037,22 @@ input::placeholder, textarea::placeholder { color: var(--sp-text-muted); }
 @media (min-width: 901px) {
   .site-footer .footer-partners { text-align: right; }
   .site-footer .footer-partners .plco-logos__list { justify-content: flex-end; }
+}
+/* Sous 900px, la grille des partenaires laisse place au diaporama de
+   Planche Contact (meme categorie, second code court de part-footer.php) :
+   un logo a la fois, carre, centre avec l'intitule « Partenaires ». */
+.site-footer .footer-partners .plco-slideshow { display: none; }
+@media (max-width: 900px) {
+  .site-footer .footer-partners .plco-logos { display: none; }
+  .site-footer .footer-partners .footer-partners-label { text-align: center; }
+  .site-footer .footer-partners .plco-slideshow {
+    display: block; max-width: 140px; margin-inline: auto;
+    --plco-slideshow-ratio: 1;
+  }
+  .site-footer .footer-partners .plco-slideshow__name {
+    font-family: var(--wp--preset--font-family--dm-sans, sans-serif);
+    font-size: 0.75rem; color: var(--sp-text-muted); text-align: center;
+  }
 }
 /* Liens du pied de page de la meme couleur que le texte : souligne pour
    reperer le lien au milieu de la phrase. */
