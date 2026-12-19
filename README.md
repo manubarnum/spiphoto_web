@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.8.3** (voir l'en-tête de `style.css`).
+Version actuelle : **1.8.4** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -219,6 +219,10 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ---
 
 ## 📝 Changelog
+
+### 1.8.4 — taille des titres du contenu
+- Les titres `h2` et `h3` des articles et des pages ont de nouveau une taille propre : le `theme.json` appelait `--wp--preset--font-size--5xl` et `--3xl`, alors que WordPress génère `--5-xl` et `--3-xl`. Ces titres prenaient donc la taille du texte (17 ou 20px). Les références utilisent maintenant la forme `var:preset|font-size|…`, que WordPress convertit lui-même
+- Échelle réduite d’un cran pour rester sous le titre de l’article (44px) : `h2` en `3xl` (24 à 30px), `h3` en `2xl` (20 à 24px). Le bloc Citation (`2xl`) est corrigé de la même façon. Les titres des modèles (cartes, colonne de droite, « À lire aussi ») ont leur propre taille et ne changent pas
 
 ### 1.8.3 — texte des articles plus grand
 - Le texte des articles passe de 17px à 20px (preset `xl` sur le bloc Contenu du modèle d’article, `patterns/template-single.php`). Les pages, les légendes et les titres de l’article ne changent pas ; les titres du contenu, sans taille propre (variables du `theme.json` à corriger à part), suivent le texte
