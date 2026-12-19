@@ -222,6 +222,7 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 
 ### 1.8.3 — texte des articles plus grand
 - Le texte des articles passe de 17px à 20px (preset `xl` sur le bloc Contenu du modèle d’article, `patterns/template-single.php`). Les titres, les légendes et les pages ne changent pas
+- Les anciens paragraphes marqués `has-medium-font-size` (354 articles sur 447 ; preset fluide de WordPress, de 14 à 20px) sont eux aussi à 20px dans les articles, sur mobile compris
 - Éditeur d’article : même taille de texte (style ajouté par le filtre `block_editor_settings_all`, articles seulement)
 
 ### 1.8.2 — diaporama des partenaires sur téléphone seulement

@@ -151,12 +151,14 @@ add_action('after_setup_theme', __NAMESPACE__ . '\\enqueue_editor_assets');
 
 // Editeur d'article : texte a la taille du modele single (preset xl, voir
 // patterns/template-single.php). Cible le conteneur racine en mode « article
-// seul » ; avec le modele affiche, le bloc Contenu porte deja has-xl-font-size.
+// seul » ; avec le modele affiche, le bloc Contenu porte deja has-xl-font-size
+// (style.css). Les anciens paragraphes has-medium-font-size suivent aussi.
 // Les pages ne sont pas concernees.
 function editor_post_text_size(array $settings, \WP_Block_Editor_Context $context): array {
     if (isset($context->post) && 'post' === $context->post->post_type) {
         $settings['styles'][] = [
-            'css' => '.editor-styles-wrapper .is-root-container.wp-block-post-content{font-size:var(--wp--preset--font-size--xl);}',
+            'css' => '.editor-styles-wrapper .is-root-container.wp-block-post-content{font-size:var(--wp--preset--font-size--xl);}'
+                . '.editor-styles-wrapper .is-root-container.wp-block-post-content .has-medium-font-size{font-size:var(--wp--preset--font-size--xl) !important;}',
             '__unstableType' => 'theme',
         ];
     }
