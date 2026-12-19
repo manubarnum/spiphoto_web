@@ -222,7 +222,7 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 
 ### 1.8.4 — taille des titres du contenu
 - Les titres `h2` et `h3` des articles et des pages ont de nouveau une taille propre : le `theme.json` appelait `--wp--preset--font-size--5xl` et `--3xl`, alors que WordPress génère `--5-xl` et `--3-xl`. Ces titres prenaient donc la taille du texte (17 ou 20px). Les références utilisent maintenant la forme `var:preset|font-size|…`, que WordPress convertit lui-même
-- Échelle réduite d’un cran pour rester sous le titre de l’article (44px) : `h2` en `3xl` (24 à 30px), `h3` en `2xl` (20 à 24px). Le bloc Citation (`2xl`) est corrigé de la même façon. Les titres des modèles (cartes, colonne de droite, « À lire aussi ») ont leur propre taille et ne changent pas
+- Échelle réduite d’un cran pour rester sous le titre de l’article (44px) : `h2` en `3xl` (24 à 30px), `h3` en `2xl` (20 à 24px). Le bloc Citation (`2xl`) est corrigé de la même façon. Les titres des modèles (cartes, colonne de droite) ont leur propre taille et ne changent pas ; « À lire aussi », qui n’en avait pas, reçoit le preset `md` (16px, comme avant)
 
 ### 1.8.3 — texte des articles plus grand
 - Le texte des articles passe de 17px à 20px (preset `xl` sur le bloc Contenu du modèle d’article, `patterns/template-single.php`). Les pages, les légendes et les titres de l’article ne changent pas ; les titres du contenu, sans taille propre (variables du `theme.json` à corriger à part), suivent le texte
