@@ -51,7 +51,7 @@
 				</div>
 				<!-- /wp:group -->
 
-				<!-- wp:post-content {"layout":{"type":"constrained","contentSize":"68ch"},"className":"entry-content sp-galerie-a-part"} /-->
+				<!-- wp:post-content {"layout":{"type":"constrained","contentSize":"68ch"},"className":"entry-content sp-galerie-a-part","fontSize":"xl"} /-->
 
 				<!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center"},"style":{"spacing":{"blockGap":"0.5rem","margin":{"top":"2rem","bottom":"0"},"padding":{"top":"1.5rem"}},"border":{"top":{"color":"var(--sp-border)","width":"1px","style":"solid"}}}} -->
 				<div class="wp-block-group" style="border-top-color:var(--sp-border);border-top-style:solid;border-top-width:1px;margin-top:2rem;margin-bottom:0;padding-top:1.5rem">

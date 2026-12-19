@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.8.2** (voir l'en-tête de `style.css`).
+Version actuelle : **1.8.3** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -219,6 +219,11 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ---
 
 ## 📝 Changelog
+
+### 1.8.3 — texte des articles plus grand
+- Le texte des articles passe de 17px à 20px (preset `xl` sur le bloc Contenu du modèle d’article, `patterns/template-single.php`). Les pages, les légendes et les titres de l’article ne changent pas ; les titres du contenu, sans taille propre (variables du `theme.json` à corriger à part), suivent le texte
+- Les anciens paragraphes marqués `has-medium-font-size` (354 articles sur 447 ; preset fluide de WordPress, de 14 à 20px) sont eux aussi à 20px dans les articles, sur mobile compris
+- Éditeur d’article : même taille de texte (style ajouté par le filtre `block_editor_settings_all`, articles seulement)
 
 ### 1.8.2 — diaporama des partenaires sur téléphone seulement
 - Le diaporama des partenaires du pied de page ne remplace plus la grille qu'à 600px et moins (900px auparavant) : sur tablette, la grille reste
