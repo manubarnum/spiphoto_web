@@ -4,7 +4,7 @@ Theme URI:         https://github.com/manubarnum/spiphoto_web
 Author:            SPIPHOTO
 Author URI:        https://spiphoto.fr
 Description:       Full Site Editing theme for photography and community websites: dark mode by default, olive green and plum palette, magazine layout. Born for the SPIPHOTO photo club in Gournay-en-Bray, France.
-Version:           1.8.4
+Version:           1.8.5
 Requires at least: 6.5
 Tested up to:      7.1
 Requires PHP:      8.1
@@ -791,10 +791,11 @@ html[data-theme="light"] .post-card .wp-block-post-featured-image::after { opaci
 .sp-article-colonnes { align-items: flex-start; }
 .sp-article-texte { min-width: 0; align-self: flex-start; } /* defilement synchronise avec la galerie : main.js */
 .sp-article-texte .entry-content > * { max-width: none; }
-/* Texte de l'article a 20px (preset xl sur le bloc Contenu). Les anciens
-   paragraphes marques has-medium-font-size (preset fluide de WordPress,
-   14 a 20px, en !important) suivent aussi, sur mobile compris. */
-.wp-block-post-content.has-xl-font-size .has-medium-font-size { font-size: var(--wp--preset--font-size--xl) !important; }
+/* Anciens paragraphes marques has-medium-font-size (preset fluide de
+   WordPress, 14 a 20px, en !important) : 20px fixes dans le contenu des
+   articles et des pages, sur mobile compris. Charge aussi dans l'editeur
+   (add_editor_style), ou le conteneur racine porte wp-block-post-content. */
+.wp-block-post-content .has-medium-font-size { font-size: var(--wp--preset--font-size--xl) !important; }
 .sp-article-galerie-col { min-width: 0; }
 .sp-article-galerie > * + * { margin-top: 2rem; }
 .sp-article-galerie .mgl-root { max-width: none; margin: 0; }
