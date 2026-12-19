@@ -92,8 +92,8 @@
 
 		<!-- wp:group {"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"},"style":{"spacing":{"margin":{"top":"3rem"},"padding":{"top":"2rem"}},"border":{"top":{"color":"var(--sp-border)","width":"1px","style":"solid"}}}} -->
 		<div class="wp-block-group" style="border-top-color:var(--sp-border);border-top-style:solid;border-top-width:1px;margin-top:3rem;padding-top:2rem">
-			<!-- wp:heading {"level":2} -->
-			<h2 class="wp-block-heading has-text-color"><?php esc_html_e( 'Read also', 'spiphoto-fse' ); ?></h2>
+			<!-- wp:heading {"level":2,"fontSize":"md"} -->
+			<h2 class="wp-block-heading has-text-color has-md-font-size"><?php esc_html_e( 'Read also', 'spiphoto-fse' ); ?></h2>
 			<!-- /wp:heading -->
 			<!-- wp:query {"queryId":20,"query":{"perPage":6,"postType":"post","order":"desc","orderBy":"date","inherit":false}} -->
 			<div class="wp-block-query">
