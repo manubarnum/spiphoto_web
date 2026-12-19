@@ -149,6 +149,21 @@ function enqueue_editor_assets(): void {
 }
 add_action('after_setup_theme', __NAMESPACE__ . '\\enqueue_editor_assets');
 
+// Editeur d'article : texte a la taille du modele single (preset xl, voir
+// patterns/template-single.php). Cible le conteneur racine en mode « article
+// seul » ; avec le modele affiche, le bloc Contenu porte deja has-xl-font-size.
+// Les pages ne sont pas concernees.
+function editor_post_text_size(array $settings, \WP_Block_Editor_Context $context): array {
+    if (isset($context->post) && 'post' === $context->post->post_type) {
+        $settings['styles'][] = [
+            'css' => '.editor-styles-wrapper .is-root-container.wp-block-post-content{font-size:var(--wp--preset--font-size--xl);}',
+            '__unstableType' => 'theme',
+        ];
+    }
+    return $settings;
+}
+add_filter('block_editor_settings_all', __NAMESPACE__ . '\\editor_post_text_size', 10, 2);
+
 // Section 3 (WIDGETS) retiree le 21/10/2026 : theme FSE, les zones de widgets
 // classiques ne sont pas utilisables. Les 5 sidebars enregistrees etaient vides.
 
