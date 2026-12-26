@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.8.12** (voir l'en-tête de `style.css`).
+Version actuelle : **1.8.13** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -221,6 +221,10 @@ Hors palette, dans `style.css` : `--sp-accent-text`, le mauve des liens et des t
 ---
 
 ## 📝 Changelog
+
+### 1.8.13 — première image des listes moins lourde
+- Accueil, archives et recherche : la première image à la une annonce sa vraie largeur d'affichage (attribut `sizes`). WordPress annonçait toute la largeur de l'écran, et le navigateur téléchargeait sur ordinateur un fichier de 1440 à 1920px pour une carte de 781px au plus sur l'accueil, 400px ailleurs. Les écrans haute densité reçoivent toujours une version plus grande ; les fichiers des photos ne changent pas
+- Cartes d'articles : l'image garde toujours son format 16/9, même si le fichier est moins large que la carte ; elle était alors moins haute que ses voisines
 
 ### 1.8.12 — encadré auteur et date plus compact
 - Articles : l'encadré « Par … » et date, sous le titre, est nettement moins haut. Le séparateur en pointillés, si large qu'il passait seul à la ligne, est retiré ; « Par » et le nom sont sur la même ligne, suivis de la date quand la place le permet ; marges et photo de l'auteur (28px au lieu de 40) sont réduites
