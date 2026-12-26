@@ -852,7 +852,8 @@ pre  { padding: 1rem 1.25rem; overflow-x: auto; }
   border-radius: var(--sp-radius); box-shadow: var(--sp-card-shadow);
   padding: 1.5rem 1.75rem; margin-top: 3rem;
 }
-.entry-content .bloc-sommaire-serie h3 { margin-top: 0; font-size: 1.25rem; }
+/* h2 depuis SPIPHOTO Site 1.13.3, h3 avant : meme rendu. */
+.entry-content .bloc-sommaire-serie :is(h2, h3) { margin-top: 0; font-size: 1.25rem; font-weight: var(--wp--custom--font-weight--semibold); }
 .entry-content .bloc-sommaire-serie ul { margin: 0; padding-left: 1.25rem; }
 .entry-content .bloc-sommaire-serie li { margin-block: 0.35em; }
 .entry-content .bloc-sommaire-serie .episode-actuel { color: var(--sp-text-sec); }
