@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.8.6** (voir l'en-tête de `style.css`).
+Version actuelle : **1.8.7** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -221,6 +221,11 @@ Hors palette, dans `style.css` : `--sp-accent-text`, le mauve des liens et des t
 ---
 
 ## 📝 Changelog
+
+### 1.8.7 — accessibilité de l'en-tête
+- Menu du haut : les liens prennent la couleur du texte secondaire, et celle du texte principal au survol. En mode clair, leur contraste était de 4,04, sous le minimum de 4,5 ; il passe à environ 8. En mode sombre, ils sont plus discrets au repos (6,9 de contraste) et s'éclairent au survol : le style du bloc Navigation de WordPress annulait jusqu'ici la couleur prévue par le thème. Quatre couleurs écrites en dur disparaissent
+- Recherche de l'en-tête : le bouton loupe porte un nom (« Rechercher ») pour les lecteurs d'écran ; son `aria-label` était vide. L'affichage ne change pas
+- Champ de recherche : l'attribut `aria-expanded`, interdit sur un champ de ce type, n'est plus posé par `main.js` ; l'ouverture des idées de recherche ne change pas
 
 ### 1.8.6 — contraste des liens et fil d'Ariane
 - Liens, étiquettes de catégorie et bouton « Ghost » : nouveau mauve de texte `--sp-accent-text`, plus foncé en mode clair (`#744f74`) et plus clair en mode sombre (`#a67ca6`). Le mauve prune (`#936893`) donnait 4,1 de contraste sur le fond clair, sous le minimum de 4,5 ; la palette ne change pas
