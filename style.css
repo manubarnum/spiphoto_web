@@ -644,6 +644,9 @@ html[data-theme="light"] .wp-site-blocks { box-shadow: 0 0 24px rgba(0,0,0,.10);
   background: var(--sp-secondary); border-color: var(--sp-secondary); color: var(--sp-on-brand);
 }
 
+/* Grand « 404 » de la page introuvable. */
+.sp-404-code { color: var(--sp-accent-text); }
+
 /* Lien « Accueil » du fil d'Ariane des articles. */
 .breadcrumb-home {
   font-family: var(--wp--preset--font-family--dm-sans, sans-serif);
