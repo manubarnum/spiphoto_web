@@ -21,7 +21,7 @@
 
       <!-- wp:group {"className":"topbar-right","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"},"style":{"spacing":{"blockGap":"0.75rem"}}} -->
       <div class="wp-block-group topbar-right">
-        <!-- wp:search {"label":"<?php echo \SpiphotoFSE\json_attr( __( 'Search', 'spiphoto-fse' ) ); ?>","showLabel":false,"placeholder":"<?php echo \SpiphotoFSE\json_attr( __( 'Search…', 'spiphoto-fse' ) ); ?>","buttonText":"","buttonUseIcon":true,"className":"topbar-search","style":{"border":{"radius":"4px"}}} /-->
+        <!-- wp:search {"label":"<?php echo \SpiphotoFSE\json_attr( __( 'Search', 'spiphoto-fse' ) ); ?>","showLabel":false,"placeholder":"<?php echo \SpiphotoFSE\json_attr( __( 'Search…', 'spiphoto-fse' ) ); ?>","buttonText":"<?php echo \SpiphotoFSE\json_attr( __( 'Search', 'spiphoto-fse' ) ); ?>","buttonUseIcon":true,"className":"topbar-search","style":{"border":{"radius":"4px"}}} /-->
       </div>
       <!-- /wp:group -->
 
