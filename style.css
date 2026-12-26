@@ -4,7 +4,7 @@ Theme URI:         https://github.com/manubarnum/spiphoto_web
 Author:            SPIPHOTO
 Author URI:        https://spiphoto.fr
 Description:       Full Site Editing theme for photography and community websites: dark mode by default, olive green and plum palette, magazine layout. Born for the SPIPHOTO photo club in Gournay-en-Bray, France.
-Version:           1.8.8
+Version:           1.8.9
 Requires at least: 6.5
 Tested up to:      7.1
 Requires PHP:      8.1
@@ -1284,9 +1284,15 @@ html[data-theme="light"] .theme-toggle .toggle-label-light { display: inline; }
 .wp-block-post-author__name {
   color: var(--sp-text-sec);
 }
-.wp-block-post-date,
 .wp-block-post-date a {
   color: var(--sp-text-muted);
+}
+/* !important et « div » necessaires : la couleur « text » de la palette fait
+   generer par WordPress .has-text-color { color: … !important }, du meme nom
+   que la classe posee sur tout bloc a couleur personnalisee. */
+div.wp-block-post-date,
+div.wp-block-comment-date {
+  color: var(--sp-text-muted) !important;
 }
 
 /* Cache uniquement la recherche qui n'est pas dans le header */
