@@ -1284,9 +1284,15 @@ html[data-theme="light"] .theme-toggle .toggle-label-light { display: inline; }
 .wp-block-post-author__name {
   color: var(--sp-text-sec);
 }
-.wp-block-post-date,
 .wp-block-post-date a {
   color: var(--sp-text-muted);
+}
+/* !important et « div » necessaires : la couleur « text » de la palette fait
+   generer par WordPress .has-text-color { color: … !important }, du meme nom
+   que la classe posee sur tout bloc a couleur personnalisee. */
+div.wp-block-post-date,
+div.wp-block-comment-date {
+  color: var(--sp-text-muted) !important;
 }
 
 /* Cache uniquement la recherche qui n'est pas dans le header */
