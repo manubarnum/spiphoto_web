@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.8.10** (voir l'en-tête de `style.css`).
+Version actuelle : **1.8.11** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -221,6 +221,10 @@ Hors palette, dans `style.css` : `--sp-accent-text`, le mauve des liens et des t
 ---
 
 ## 📝 Changelog
+
+### 1.8.11 — bouton Jour/Nuit et encadré « Série »
+- Bouton Jour/Nuit : son nom pour les lecteurs d'écran annonce l'action et reprend le mot affiché (« Passer en mode jour » ou « Passer en mode nuit », selon le mode en cours), au lieu de « Basculer thème clair/sombre ». La commande vocale le reconnaît donc par son texte visible
+- Encadré « Série : … » sous les articles : le titre garde le même aspect qu'il soit en `h2` ou en `h3`, car l'extension SPIPHOTO Site le passe en `h2` à partir de sa version 1.13.3 (ordre des titres)
 
 ### 1.8.10 — couleurs écrasées par WordPress
 - Page 404 : en mode sombre, le bouton « ← Retour à l'accueil » était illisible (texte et fond de la même couleur). Il prend le style normal des boutons du thème. Le « 404 » retrouve son mauve et le message la couleur du texte secondaire ; les couleurs suivent maintenant le mode Jour/Nuit au lieu d'être écrites en dur
