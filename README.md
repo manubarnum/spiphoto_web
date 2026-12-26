@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.8.7** (voir l'en-tête de `style.css`).
+Version actuelle : **1.8.8** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -204,7 +204,7 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 | Bordure | `border` | `#2a3118` | `#ddd8cb` |
 | Texte principal | `text` | `#f2efe8` | `#1c1e0f` |
 | Texte secondaire | `text-secondary` | `#9e9a8e` | `#3e4028` |
-| Texte atténué | `text-muted` | `#6b6860` | `#7a7660` |
+| Texte atténué | `text-muted` | `#959185` | `#605c48` |
 
 Hors palette, dans `style.css` : `--sp-accent-text`, le mauve des liens et des textes (`#a67ca6` en sombre, `#744f74` en clair). Le mauve prune de la palette n'est pas assez contrasté pour du texte ; il reste celui des filets et des aplats.
 
@@ -221,6 +221,11 @@ Hors palette, dans `style.css` : `--sp-accent-text`, le mauve des liens et des t
 ---
 
 ## 📝 Changelog
+
+### 1.8.8 — contraste des textes atténués
+- Texte atténué de la palette (`text-muted` : slogan, légendes, pied de page) : `#959185` en mode sombre et `#605c48` en mode clair, au lieu de `#6b6860` et `#7a7660`. Le contraste était sous le minimum de 4,5 sur presque tous les fonds (2,6 à 3,5 en sombre, 3,2 à 4,6 en clair) ; il est maintenant d'au moins 4,6 sur tous les fonds du thème
+- Texte d'exemple de la recherche de l'en-tête : couleur du texte secondaire, au lieu d'un gris presque invisible (1,75 en sombre, 1,57 en clair). La variable `--sp-text-disabled`, qui ne servait qu'à lui, est supprimée
+- Textes d'exemple des champs : pleine opacité dans Firefox, qui les atténue par défaut
 
 ### 1.8.7 — accessibilité de l'en-tête
 - Menu du haut : les liens prennent la couleur du texte secondaire, et celle du texte principal au survol. En mode clair, leur contraste était de 4,04, sous le minimum de 4,5 ; il passe à environ 8. En mode sombre, ils sont plus discrets au repos (6,9 de contraste) et s'éclairent au survol : le style du bloc Navigation de WordPress annulait jusqu'ici la couleur prévue par le thème. Quatre couleurs écrites en dur disparaissent
