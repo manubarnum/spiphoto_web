@@ -495,14 +495,14 @@
             },
             "link": {
                 "color": {
-                    "text": "var(--sp-secondary)"
+                    "text": "var(--sp-accent-text)"
                 },
                 "typography": {
                     "textDecoration": "none"
                 },
                 ":hover": {
                     "color": {
-                        "text": "var(--sp-secondary-dk)"
+                        "text": "var(--sp-accent-hover)"
                     },
                     "typography": {
                         "textDecoration": "underline"
@@ -596,7 +596,7 @@
             "core/code": {
                 "color": {
                     "background": "var(--sp-surface)",
-                    "text": "var(--sp-secondary)"
+                    "text": "var(--sp-accent-text)"
                 },
                 "typography": {
                     "fontSize": "var(--wp--preset--font-size--sm)"

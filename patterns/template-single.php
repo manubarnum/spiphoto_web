@@ -14,7 +14,9 @@
 
 	<!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"},"style":{"spacing":{"blockGap":"0.4rem","margin":{"bottom":"1.5rem"},"padding":{"top":"0.5rem","bottom":"0.5rem"}},"border":{"bottom":{"color":"var(--sp-border)","width":"1px","style":"solid"}}}} -->
 	<div class="wp-block-group alignwide" style="border-bottom-color:var(--sp-border);border-bottom-style:solid;border-bottom-width:1px;margin-bottom:1.5rem;padding-top:0.5rem;padding-bottom:0.5rem">
-		<!-- wp:home-link {"label":"<?php echo \SpiphotoFSE\json_attr( __( 'Home', 'spiphoto-fse' ) ); ?>","style":{"typography":{"fontFamily":"var(--wp--preset--font-family--dm-sans)","fontSize":"0.75rem"},"color":{"text":"var(--sp-text-muted)"}}} /-->
+		<!-- wp:paragraph {"className":"breadcrumb-home"} -->
+		<p class="breadcrumb-home"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php esc_html_e( 'Home', 'spiphoto-fse' ); ?></a></p>
+		<!-- /wp:paragraph -->
 		<!-- wp:paragraph -->
 		<p class="has-text-color">›</p>
 		<!-- /wp:paragraph -->
