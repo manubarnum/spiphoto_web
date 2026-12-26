@@ -37,7 +37,11 @@ msgid "Copied!"
 msgstr ""
 
 #: functions.php
-msgid "Toggle light/dark theme"
+msgid "Switch to day mode"
+msgstr ""
+
+#: functions.php
+msgid "Switch to night mode"
 msgstr ""
 
 #: functions.php
