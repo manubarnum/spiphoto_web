@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.8.9** (voir l'en-tête de `style.css`).
+Version actuelle : **1.8.10** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -221,6 +221,10 @@ Hors palette, dans `style.css` : `--sp-accent-text`, le mauve des liens et des t
 ---
 
 ## 📝 Changelog
+
+### 1.8.10 — couleurs écrasées par WordPress
+- Page 404 : en mode sombre, le bouton « ← Retour à l'accueil » était illisible (texte et fond de la même couleur). Il prend le style normal des boutons du thème. Le « 404 » retrouve son mauve et le message la couleur du texte secondaire ; les couleurs suivent maintenant le mode Jour/Nuit au lieu d'être écrites en dur
+- Titre de l'article dans le fil d'Ariane, mentions « ← Précédent » et « Suivant → » en bas d'article, description des catégories : ils prennent la couleur du texte secondaire prévue par les modèles, grâce à la couleur `text-secondary` de la palette. Une couleur libre serait écrasée, comme pour les dates (voir 1.8.9)
 
 ### 1.8.9 — couleur des dates
 - Dates des articles (cartes, colonne de droite, article, archives, recherche) et des commentaires : elles prennent enfin la couleur du texte atténué prévue par les modèles. Elles s'affichaient dans la couleur du texte principal : la couleur `text` de la palette génère dans WordPress une classe `.has-text-color` prioritaire, du même nom que celle de tout bloc à couleur personnalisée
