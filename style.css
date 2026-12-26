@@ -4,7 +4,7 @@ Theme URI:         https://github.com/manubarnum/spiphoto_web
 Author:            SPIPHOTO
 Author URI:        https://spiphoto.fr
 Description:       Full Site Editing theme for photography and community websites: dark mode by default, olive green and plum palette, magazine layout. Born for the SPIPHOTO photo club in Gournay-en-Bray, France.
-Version:           1.8.5
+Version:           1.8.6
 Requires at least: 6.5
 Tested up to:      7.1
 Requires PHP:      8.1
@@ -45,6 +45,10 @@ Tags:              full-site-editing, blog, news, photography, two-columns, righ
      etre redefinie dans [data-theme="light"]. */
   --sp-on-brand:       #f2efe8;
 
+  /* Mauve des textes et des liens. La couleur de marque (secondary) n'a pas
+     un contraste suffisant sur les fonds du theme : elle reste celle des
+     filets et des aplats. Redefini en mode clair. */
+  --sp-accent-text:    #a67ca6;
   /* Accent de survol : mauve eclairci sur fond sombre, assombri sur fond
      clair. Redefini dans [data-theme="light"]. */
   --sp-accent-hover:   var(--wp--preset--color--secondary-light);
@@ -81,7 +85,8 @@ html[data-theme="light"] {
   --wp--preset--color--text-secondary: #3e4028;
   --wp--preset--color--text-muted:     #7a7660;
 
-  --sp-accent-hover:   var(--wp--preset--color--secondary-dark);
+  --sp-accent-text:    #744f74;
+  --sp-accent-hover:   #5f3f5f;
   --sp-accent-line:    var(--wp--preset--color--primary);
 
   /* Hors palette */
@@ -636,13 +641,19 @@ html[data-theme="light"] .wp-site-blocks { box-shadow: 0 0 24px rgba(0,0,0,.10);
   letter-spacing: 0.12em; text-transform: uppercase;
 }
 .category-badge a, .wp-block-post-terms a {
-  color: var(--sp-secondary); text-decoration: none;
+  color: var(--sp-accent-text); text-decoration: none;
   padding: 0.2rem 0.55rem; background: rgba(147,104,147,.12);
   border-radius: var(--sp-radius-sm); border: 1px solid rgba(147,104,147,.25);
   transition: all var(--sp-transition-fast); display: inline-block;
 }
 .category-badge a:hover, .wp-block-post-terms a:hover {
   background: var(--sp-secondary); border-color: var(--sp-secondary); color: var(--sp-on-brand);
+}
+
+/* Lien « Accueil » du fil d'Ariane des articles. */
+.breadcrumb-home {
+  font-family: var(--wp--preset--font-family--dm-sans, sans-serif);
+  font-size: 0.75rem;
 }
 
 /* \u2550\u2550\u2550 TITRES D'ARTICLE (grands formats) \u2550\u2550\u2550
@@ -833,7 +844,7 @@ code, pre {
 code { padding: 0.15em 0.4em; }
 pre  { padding: 1rem 1.25rem; overflow-x: auto; }
 .entry-content a {
-  color: var(--sp-secondary); text-decoration: underline; text-decoration-color: rgba(147,104,147,.4);
+  color: var(--sp-accent-text); text-decoration: underline; text-decoration-color: rgba(147,104,147,.4);
   text-underline-offset: 3px; transition: color var(--sp-transition-fast), text-decoration-color var(--sp-transition-fast);
 }
 .entry-content a:hover { color: var(--sp-accent-hover); text-decoration-color: var(--sp-accent-hover); }
@@ -884,7 +895,7 @@ pre  { padding: 1rem 1.25rem; overflow-x: auto; }
 }
 .is-style-outline .wp-block-button__link { background: transparent; border: 1.5px solid var(--sp-primary); color: var(--sp-text); }
 .is-style-outline .wp-block-button__link:hover { background: rgba(75,90,34,.2); }
-.is-style-ghost .wp-block-button__link { background: transparent; border: 1.5px solid var(--sp-secondary); color: var(--sp-secondary); }
+.is-style-ghost .wp-block-button__link { background: transparent; border: 1.5px solid var(--sp-secondary); color: var(--sp-accent-text); }
 .is-style-ghost .wp-block-button__link:hover { background: rgba(147,104,147,.15); color: var(--sp-accent-hover); box-shadow: 0 4px 12px rgba(147,104,147,.3) !important; }
 
 /* ═══════════════════════════════════════════════
@@ -984,7 +995,7 @@ input::placeholder, textarea::placeholder { color: var(--sp-text-muted); }
 .comment-body { background: var(--sp-surface); border: 1px solid var(--sp-border); border-radius: var(--sp-radius); padding: 1.25rem; margin-bottom: 1rem; }
 .comment-author b { font-family: var(--wp--preset--font-family--dm-sans, sans-serif); color: var(--sp-text); font-weight: 600; }
 .comment-content p { font-family: var(--wp--preset--font-family--source-serif, Georgia, serif); font-size: 0.9375rem; color: var(--sp-text-sec); }
-.comment-reply-link { font-family: var(--wp--preset--font-family--dm-sans, sans-serif) !important; font-size: 0.75rem !important; font-weight: 600 !important; color: var(--sp-secondary); text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; }
+.comment-reply-link { font-family: var(--wp--preset--font-family--dm-sans, sans-serif) !important; font-size: 0.75rem !important; font-weight: 600 !important; color: var(--sp-accent-text); text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; }
 .comment-reply-link:hover { color: var(--sp-accent-hover); }
 
 /* ═══════════════════════════════════════════════
@@ -1006,7 +1017,7 @@ input::placeholder, textarea::placeholder { color: var(--sp-text-muted); }
   font-size: 0.875rem; line-height: 1.7;
 }
 .site-footer .footer-partners-label {
-  color: var(--sp-text-disabled);
+  color: var(--sp-text-sec);
   font-family: var(--wp--preset--font-family--dm-sans, sans-serif);
   font-size: 0.6rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.15em;
@@ -1209,7 +1220,7 @@ html[data-theme="light"] .cats-navigation .wp-block-navigation__submenu-containe
   position: fixed; top: 6px; right: clamp(1rem, 4vw, 2rem); z-index: 101;
   display: flex; align-items: center; justify-content: center;
   background: none; border: 1px solid var(--sp-border-lt); border-radius: 20px;
-  cursor: pointer; padding: 0.3rem 0.65rem; gap: 0.4rem; color: var(--sp-text-muted);
+  cursor: pointer; padding: 0.3rem 0.65rem; gap: 0.4rem; color: var(--sp-text-sec);
   font-family: var(--wp--preset--font-family--dm-sans, sans-serif);
   font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
   white-space: nowrap;

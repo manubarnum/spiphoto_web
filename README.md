@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.8.5** (voir l'en-tête de `style.css`).
+Version actuelle : **1.8.6** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -206,6 +206,8 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 | Texte secondaire | `text-secondary` | `#9e9a8e` | `#3e4028` |
 | Texte atténué | `text-muted` | `#6b6860` | `#7a7660` |
 
+Hors palette, dans `style.css` : `--sp-accent-text`, le mauve des liens et des textes (`#a67ca6` en sombre, `#744f74` en clair). Le mauve prune de la palette n'est pas assez contrasté pour du texte ; il reste celui des filets et des aplats.
+
 ---
 
 ## 🔤 Typographies
@@ -219,6 +221,12 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 ---
 
 ## 📝 Changelog
+
+### 1.8.6 — contraste des liens et fil d'Ariane
+- Liens, étiquettes de catégorie et bouton « Ghost » : nouveau mauve de texte `--sp-accent-text`, plus foncé en mode clair (`#744f74`) et plus clair en mode sombre (`#a67ca6`). Le mauve prune (`#936893`) donnait 4,1 de contraste sur le fond clair, sous le minimum de 4,5 ; la palette ne change pas
+- Survol des liens en mode clair : `#5f3f5f`, pour rester distinct de la nouvelle couleur ; en mode sombre, le survol des liens généraux s'éclaircit au lieu de s'assombrir
+- Bouton Jour/Nuit et intitulé « Partenaires » du pied de page : couleur du texte secondaire, plus lisible dans les deux modes
+- Fil d'Ariane des articles : « Accueil » est un paragraphe avec lien, au lieu d'un bloc « Lien d'accueil » qui produisait un `<li>` hors de toute liste
 
 ### 1.8.5 — paragraphes « medium » des pages
 - Les anciens paragraphes et listes marqués `has-medium-font-size` (16 pages) restent à 20px sur mobile, comme dans les articles depuis la 1.8.3 : ils descendaient à 14,5px. Sur ordinateur, rien ne change. Le texte normal des pages reste à 17px
