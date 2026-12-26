@@ -4,7 +4,7 @@
 
 > **Réutilisation.** Ce thème est né pour [www.spiphoto.fr](https://www.spiphoto.fr) et il est générique : libre (GPL v2 ou ultérieure), il s'installe sur n'importe quel site WordPress. Ce qui est propre à chaque site se règle dans l'administration : voir [Adapter le thème à un autre site](#-adapter-le-thème-à-un-autre-site). Les textes du thème sont en anglais et traduits en français (`languages/`) : un site en français l'affiche en français, un site dans une autre langue en anglais.
 
-Version actuelle : **1.8.8** (voir l'en-tête de `style.css`).
+Version actuelle : **1.8.9** (voir l'en-tête de `style.css`).
 
 ---
 
@@ -221,6 +221,9 @@ Hors palette, dans `style.css` : `--sp-accent-text`, le mauve des liens et des t
 ---
 
 ## 📝 Changelog
+
+### 1.8.9 — couleur des dates
+- Dates des articles (cartes, colonne de droite, article, archives, recherche) et des commentaires : elles prennent enfin la couleur du texte atténué prévue par les modèles. Elles s'affichaient dans la couleur du texte principal : la couleur `text` de la palette génère dans WordPress une classe `.has-text-color` prioritaire, du même nom que celle de tout bloc à couleur personnalisée
 
 ### 1.8.8 — contraste des textes atténués
 - Texte atténué de la palette (`text-muted` : slogan, légendes, pied de page) : `#959185` en mode sombre et `#605c48` en mode clair, au lieu de `#6b6860` et `#7a7660`. Le contraste était sous le minimum de 4,5 sur presque tous les fonds (2,6 à 3,5 en sombre, 3,2 à 4,6 en clair) ; il est maintenant d'au moins 4,6 sur tous les fonds du thème
