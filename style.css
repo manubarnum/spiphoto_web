@@ -58,7 +58,6 @@ Tags:              full-site-editing, blog, news, photography, two-columns, righ
 
   /* Sans equivalent dans la palette theme.json */
   --sp-border-lt:      #3a4519;
-  --sp-text-disabled:  #3d3c38;
   --sp-card-shadow:    0 2px 8px rgba(0,0,0,.45);
   --sp-card-shadow-h:  0 8px 28px rgba(0,0,0,.65), 0 0 0 1px rgba(75,90,34,.3);
 
@@ -91,7 +90,6 @@ html[data-theme="light"] {
 
   /* Hors palette */
   --sp-border-lt:      #c4bead;
-  --sp-text-disabled:  #b8b4a2;
   --sp-card-shadow:    0 2px 8px rgba(0,0,0,.08);
   --sp-card-shadow-h:  0 8px 28px rgba(0,0,0,.14), 0 0 0 1px rgba(75,90,34,.2);
 }
@@ -194,7 +192,7 @@ img, video { max-width: 100%; height: auto; display: block; }
   width: 240px;
   box-shadow: none !important;
 }
-.topbar-search .wp-block-search__input::placeholder { color: var(--sp-text-disabled); }
+.topbar-search .wp-block-search__input::placeholder { color: var(--sp-text-sec); }
 .topbar-search .wp-block-search__button {
   background: none;
   border: none;
@@ -982,7 +980,8 @@ input[type="text"], input[type="email"], input[type="search"], input[type="url"]
   transition: border-color var(--sp-transition-fast), box-shadow var(--sp-transition-fast);
 }
 input:focus, textarea:focus, select:focus { outline: none; border-color: var(--sp-primary); box-shadow: 0 0 0 3px rgba(75,90,34,.2); }
-input::placeholder, textarea::placeholder { color: var(--sp-text-muted); }
+/* opacity : Firefox attenue par defaut les textes d'exemple. */
+input::placeholder, textarea::placeholder { color: var(--sp-text-muted); opacity: 1; }
 
 /* ═══════════════════════════════════════════════
    COMMENTAIRES
