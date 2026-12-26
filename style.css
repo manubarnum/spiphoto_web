@@ -285,17 +285,19 @@ html[data-theme="light"] .sp-search-suggest { box-shadow: 0 8px 24px rgba(0,0,0,
   }
 }
 
-/* Navigation topbar — mode nuit */
+/* Navigation topbar — les variables suivent le mode jour/nuit */
 .header-topbar .wp-block-navigation-item__content {
   font-family: var(--wp--preset--font-family--dm-sans, sans-serif);
   font-size: 0.6875rem; font-weight: 500;
   letter-spacing: 0.06em; text-transform: uppercase;
-  color: rgba(242,239,232,0.55);
   padding: 0.5rem 0.75rem !important;
   text-decoration: none;
   transition: color var(--sp-transition-fast);
 }
-.header-topbar .wp-block-navigation-item__content:hover { color: rgba(242,239,232,0.9); }
+/* Couleur a part, avec quatre classes : WordPress impose color: inherit aux
+   liens du bloc Navigation avec trois classes. */
+.header-topbar .topbar-navigation .wp-block-navigation-item .wp-block-navigation-item__content { color: var(--sp-text-sec); }
+.header-topbar .topbar-navigation .wp-block-navigation-item .wp-block-navigation-item__content:hover { color: var(--sp-text); }
 .header-topbar .wp-block-navigation-item__content::after { display: none !important; }
 
 /* Sous-menus topbar — fond forcé */
@@ -330,12 +332,6 @@ html[data-theme="light"] .sp-search-suggest { box-shadow: 0 8px 24px rgba(0,0,0,
 /* Mode jour — topbar */
 /* Regle .header-topbar supprimee ici le 21/10/2026 : doublon mort, ecrase
    plus bas par la meme regle en --sp-surface-top (section RESPONSIVE). */
-html[data-theme="light"] .header-topbar .wp-block-navigation-item__content {
-  color: rgba(28,30,15,0.6);
-}
-html[data-theme="light"] .header-topbar .wp-block-navigation-item__content:hover {
-  color: rgba(28,30,15,0.95);
-}
 /* Fond du sous-menu en mode clair supprime : --sp-surface-top suit deja
    le theme, la regle de base plus haut donne le meme resultat. */
 html[data-theme="light"] .header-topbar .wp-block-navigation__submenu-container {
