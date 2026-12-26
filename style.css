@@ -805,6 +805,14 @@ html[data-theme="light"] .post-card .wp-block-post-featured-image::after { opaci
    (add_editor_style), ou le conteneur racine porte wp-block-post-content. */
 .wp-block-post-content .has-medium-font-size { font-size: var(--wp--preset--font-size--xl) !important; }
 .sp-article-galerie-col { min-width: 0; }
+/* Auteur et date sous le titre : « Par Nom » sur une ligne, suivi de la date.
+   WordPress met « Par » seul au-dessus du nom, a la moitie de la taille. */
+.sp-article-meta .wp-block-post-author { align-items: center; }
+.sp-article-meta .wp-block-post-author__avatar { margin-right: 0.5rem; }
+.sp-article-meta .wp-block-post-author__avatar:empty { display: none; }
+.sp-article-meta .wp-block-post-author__content { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.3em; }
+.sp-article-meta .wp-block-post-author__byline { width: auto; font-size: inherit; font-weight: 400; }
+.sp-article-meta :is(.wp-block-post-author__byline, .wp-block-post-author__name) { margin: 0; line-height: 1.5; }
 .sp-article-galerie > * + * { margin-top: 2rem; }
 .sp-article-galerie .mgl-root { max-width: none; margin: 0; }
 /* Texte d'aide du groupe, visible seulement dans l'editeur (remplace au rendu). */
