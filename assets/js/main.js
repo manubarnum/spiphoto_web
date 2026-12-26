@@ -384,11 +384,8 @@
     const input = form && qs('.wp-block-search__input', form);
     if (!input) return;
     input.setAttribute('aria-controls', panel.id);
-    input.setAttribute('aria-expanded', 'false');
-    const show = visible => {
-      panel.hidden = !visible;
-      input.setAttribute('aria-expanded', String(visible));
-    };
+    // Pas d'aria-expanded : le role searchbox du champ ne l'accepte pas.
+    const show = visible => { panel.hidden = !visible; };
     on(input, 'focus', () => show(!input.value.trim()));
     on(input, 'input', () => show(!input.value.trim()));
     // Garde le focus dans le champ pendant le clic sur une idee : sinon le
