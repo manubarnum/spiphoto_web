@@ -204,7 +204,7 @@ Définie dans `theme.json`. Les couleurs de marque sont les mêmes dans les deux
 | Bordure | `border` | `#2a3118` | `#ddd8cb` |
 | Texte principal | `text` | `#f2efe8` | `#1c1e0f` |
 | Texte secondaire | `text-secondary` | `#9e9a8e` | `#3e4028` |
-| Texte atténué | `text-muted` | `#6b6860` | `#7a7660` |
+| Texte atténué | `text-muted` | `#959185` | `#605c48` |
 
 Hors palette, dans `style.css` : `--sp-accent-text`, le mauve des liens et des textes (`#a67ca6` en sombre, `#744f74` en clair). Le mauve prune de la palette n'est pas assez contrasté pour du texte ; il reste celui des filets et des aplats.
 
