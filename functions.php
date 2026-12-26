@@ -633,11 +633,20 @@ add_filter('render_block_core/group', function (string $html, array $block): str
 // parfois en chargement différé (accueil : elle est dans une seconde boucle
 // de requête) ; on la charge tout de suite, en priorité haute. Les suivantes
 // restent différées.
+// Sa largeur d'affichage (« sizes ») est corrigée : WordPress annonce toute la
+// largeur de l'écran, et le navigateur prenait un fichier de 1440 à 1920px.
+// Accueil : la carte fait 782px, mais on annonce 768, la taille du fichier
+// voulu ; à 782, le navigateur prend le suivant (1440px et plus). Archives et
+// recherche : 400px au plus au-dessus de 600px.
 add_filter('render_block_core/post-featured-image', function (string $html): string {
     static $done = false;
     if ($done || is_admin() || !(is_home() || is_front_page() || is_archive() || is_search())) return $html;
     if (!str_contains($html, '<img')) return $html;
     $done = true;
+    if (is_home() || is_archive() || is_search()) {
+        $sizes = is_home() ? '(max-width: 768px) 100vw, 768px' : '(max-width: 600px) 100vw, 400px';
+        $html  = preg_replace('/\ssizes="[^"]*"/', ' sizes="' . $sizes . '"', $html, 1);
+    }
     if (str_contains($html, 'fetchpriority=')) return $html; // déjà traitée par WordPress
     $html = preg_replace('/\sloading="lazy"/', '', $html, 1);
     $html = preg_replace('/sizes="auto,\s*/', 'sizes="', $html, 1); // « auto » ne vaut qu'en différé
