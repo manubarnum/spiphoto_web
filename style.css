@@ -1284,6 +1284,7 @@ html[data-theme="light"] .theme-toggle .toggle-label-light { display: inline; }
    Ces regles etaient auparavant limitees au mode clair, ce qui laissait les
    dates en pleine intensite en mode nuit. */
 .wp-block-post-excerpt p,
+.wp-block-term-description p,
 .wp-block-post-author__name {
   color: var(--sp-text-sec);
 }
